@@ -1,0 +1,9 @@
+{
+    "schema":  "mikey-user-v1",
+    "user_id":  "a",
+    "display_alias":  null,
+    "identity_source":  "user_chosen_code",
+    "memory_mode":  "explicit_only",
+    "auto_extract":  false,
+    "updated":  "2026-12-04 18:44"
+}

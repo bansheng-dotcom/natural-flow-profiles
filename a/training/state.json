@@ -1,0 +1,23 @@
+{
+    "schema":  "training-state-v1",
+    "level":  "L0",
+    "root_cause":  "待定",
+    "correction":  "",
+    "drill":  "",
+    "track":  "新手五阶段",
+    "week":  1,
+    "phase":  "第1周·破障",
+    "review_count":  0,
+    "last_review":  "",
+    "last_scene":  "",
+    "last_score":  0,
+    "avg_last5":  0,
+    "avg_prev5":  0,
+    "trend":  "insufficient",
+    "top_blocked_scene":  "",
+    "blocked":  false,
+    "ready_advance":  false,
+    "stale_days":  0,
+    "next_action":  "从第1周ch01-ch03完整原文开始，读完用自己的话复述并完成首次复盘",
+    "updated":  "2026-12-04 18:47"
+}

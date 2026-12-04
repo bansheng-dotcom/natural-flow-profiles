@@ -1,0 +1,19 @@
+{
+    "schema":  "training-assessment-v1",
+    "user_id":  "a",
+    "level":  "L0",
+    "evidence":  "用户自述是新人；尚无最近7天真实开口证据，暂按新手低剂量启动，主卡点待定",
+    "weekly_hours":  null,
+    "weekly_hours_known":  false,
+    "field_conditions":  "",
+    "goal":  "系统学习Mikey体系，从新手成长为能独立判断、自然搭讪与持续推进的人",
+    "strengths":  "",
+    "constraints":  "",
+    "preference":  "需要完整应读原章节、讲明白心法、持续复盘和个性化跟进",
+    "bottleneck":  "待定",
+    "track":  "新手五阶段",
+    "week":  1,
+    "phase":  "第1周·破障",
+    "next":  "从第1周ch01-ch03完整原文开始，读完用自己的话复述并完成首次复盘",
+    "updated":  "2026-12-04 18:47"
+}
