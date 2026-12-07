@@ -1,0 +1,89 @@
+{
+    "schema":  "training-skills-v1",
+    "user_id":  "verifybot",
+    "skills":  {
+                   "open":  {
+                                "level":  0,
+                                "known":  false,
+                                "source":  "none",
+                                "evidence_count":  0,
+                                "last_evidence":  "",
+                                "last_review":  "",
+                                "next_review":  "",
+                                "review_stage":  0
+                            },
+                   "conversation":  {
+                                        "level":  0,
+                                        "known":  false,
+                                        "source":  "none",
+                                        "evidence_count":  0,
+                                        "last_evidence":  "",
+                                        "last_review":  "",
+                                        "next_review":  "",
+                                        "review_stage":  0
+                                    },
+                   "invite":  {
+                                  "level":  0,
+                                  "known":  false,
+                                  "source":  "none",
+                                  "evidence_count":  0,
+                                  "last_evidence":  "",
+                                  "last_review":  "",
+                                  "next_review":  "",
+                                  "review_stage":  0
+                              },
+                   "date":  {
+                                "level":  0,
+                                "known":  false,
+                                "source":  "none",
+                                "evidence_count":  0,
+                                "last_evidence":  "",
+                                "last_review":  "",
+                                "next_review":  "",
+                                "review_stage":  0
+                            },
+                   "transition":  {
+                                      "level":  0,
+                                      "known":  false,
+                                      "source":  "none",
+                                      "evidence_count":  0,
+                                      "last_evidence":  "",
+                                      "last_review":  "",
+                                      "next_review":  "",
+                                      "review_stage":  0
+                                  },
+                   "boundary":  {
+                                    "level":  0,
+                                    "known":  false,
+                                    "source":  "none",
+                                    "evidence_count":  0,
+                                    "last_evidence":  "",
+                                    "last_review":  "",
+                                    "next_review":  "",
+                                    "review_stage":  0
+                                },
+                   "relationship":  {
+                                        "level":  0,
+                                        "known":  false,
+                                        "source":  "none",
+                                        "evidence_count":  0,
+                                        "last_evidence":  "",
+                                        "last_review":  "",
+                                        "next_review":  "",
+                                        "review_stage":  0
+                                    },
+                   "mindset":  {
+                                   "level":  0,
+                                   "known":  false,
+                                   "source":  "none",
+                                   "evidence_count":  0,
+                                   "last_evidence":  "",
+                                   "last_review":  "",
+                                   "next_review":  "",
+                                   "review_stage":  0
+                               }
+               },
+    "coverage":  0,
+    "overall":  0,
+    "updated":  "2026-12-07 15:04"
+}

@@ -1,0 +1,30 @@
+{
+    "schema":  "training-state-v1",
+    "level":  "",
+    "root_cause":  "",
+    "correction":  "",
+    "drill":  "",
+    "track":  "未指定",
+    "week":  1,
+    "phase":  "未开始",
+    "review_count":  1,
+    "last_review":  "2026-12-07 15:04",
+    "last_scene":  "搭讪",
+    "last_score":  3,
+    "avg_last5":  3,
+    "avg_prev5":  0,
+    "trend":  "insufficient",
+    "top_blocked_scene":  "",
+    "blocked":  false,
+    "ready_advance":  false,
+    "stale_days":  0,
+    "next_action":  "验证",
+    "updated":  "2026-12-07 15:04",
+    "skill_overall":  0,
+    "skill_coverage":  0,
+    "skill_due":  [
+
+                  ],
+    "commitments_pending":  1,
+    "commitments_overdue":  0
+}
