@@ -337,7 +337,44 @@ function Build-Plan($curriculum, $drillMap) {
                 $line = "- 第 " + $wn + " 周（" + $phaseName + "）" + [string]$o.theme + "；focus：" + [string]$o.focus
                 if ($o.chapters) { $line += "；章节：" + (@($o.chapters) -join "、") }
                 if ($weekDirName) { $line += "；材料：skill/training/" + $phaseDirName + "/" + $weekDirName + "/" }
+                $isDetailed = (@($curriculum.weeks | Where-Object { [int]$_.week -eq $wn }).Count -gt 0)
+                $wkFile = ("week-{0:D2}-主线.md" -f $wn)
+                if (-not $isDetailed) { $line += "；周包：training-weeks/" + $wkFile }
                 $readme += $line
+                if (-not $isDetailed) {
+                    $nn = ("{0:D2}" -f $wn)
+                    $wkPacket = @()
+                    $wkPacket += ("# 第 " + $nn + " 周 · " + [string]$o.theme + "｜主线包")
+                    $wkPacket += ""
+                    $wkPacket += ("> 阶段：" + $phaseName + "｜focus：" + [string]$o.focus)
+                    if ($weekDirName) { $wkPacket += ('> 本周材料：' + '`skill/training/' + $phaseDirName + '/' + $weekDirName + '/`') }
+                    $wkPacket += ""
+                    $wkPacket += "## 一、原理（读）"
+                    $wkPacket += ""
+                    if ($o.chapters) { $wkPacket += ("- 必读章节：" + (@($o.chapters) -join "、")) }
+                    $wkPacket += ""
+                    $wkPacket += "## 二、行为（练）"
+                    $wkPacket += ""
+                    $wkPacket += ("- 每天 1 个 drill，做满 7 天；动作与失败分支见本周《第" + $nn + "周-主线包.md》")
+                    $wkPacket += ""
+                    $wkPacket += "## 三、心法（稳）"
+                    $wkPacket += ""
+                    $wkPacket += ("- 每天 1 个 5 分钟动作；教练话术见《第" + $nn + "周-教练备注.md》")
+                    $wkPacket += ""
+                    $wkPacket += "## 四、复盘（改）"
+                    $wkPacket += ""
+                    $wkPacket += ("- 周末按《第" + $nn + "周-测评.md》打分，写 3 行事实 + 1 个纠正 + 1 个明日动作")
+                    $wkPacket += ""
+                    $wkPacket += "## 五、本周材料"
+                    $wkPacket += ""
+                    if ($weekDirName) {
+                        $wkDirFull = Join-Path (Join-Path $libRoot $phaseDirName) $weekDirName
+                        if (Test-Path -LiteralPath $wkDirFull) {
+                            foreach ($mf in @(Get-ChildItem -LiteralPath $wkDirFull -File | Sort-Object Name)) { $wkPacket += ("- " + $mf.Name) }
+                        }
+                    }
+                    Write-Utf8 (Join-Path $WeekDir $wkFile) (($wkPacket -join "`n") + "`n")
+                }
             }
             $readme += ""
         }
