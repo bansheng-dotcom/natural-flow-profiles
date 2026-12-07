@@ -70,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\validate.ps1
 
 **H 独立测池（抽取法，已跑一次）**：[test-pool-H-freeze-2026-12-02.md](test-pool-H-freeze-2026-12-02.md)。改用章节真实多轮对话抽取，只读 chapters，不读 cards/SKILL/gates/evals，**31 题**（[题集](test-pool-H-independent-2026-12-02.md)，[expected](test-pool-H-expected-2026-12-02.json)，[sha256](test-pool-H-independent-2026-12-02.sha256)）。与教学池 scene 4-gram ≥0.80 去重 0 条、与卡片最高 0.0365。**首跑结果**：[test-pool-H-report-2026-12-02.md](test-pool-H-report-2026-12-02.md)。31 题 × 3 跑，345 个轮次判断：命中 260（75.4%）、部分 76、未中 9；严格全中 4/31（剔除 H12 安全覆盖后 3/30）；三层命中率线索 59.0%、手段 78.9%、节奏 74.2%；失败以“判对了没敢做”为主（45 次 vs 判错 35 次）。**H 的 75.4% 仅汇总、原始作答已丢失、不可复核，不得作为基线或对外口径；详见 [run_artifacts.json](run_artifacts.json)。**
 
-**输出语气验证**：[voice-check-2026-12-02.md](voice-check-2026-12-02.md)。gate 14 组前置检查后，按 `output_rule` 试答 3 题，`scripts/voice_lint.py` 全部 PASS（91/94/96 字、2 段、无标题/列表/编号/表格/内部术语），确认没有变成合规腔。
+**输出语气验证**：[voice-check-2026-12-02.md](voice-check-2026-12-02.md)。gate 14 组前置检查后，按 `output_rule` 试答 3 题，历史脚本 `scripts/voice_lint.py`（已随仓库整理删除）全部 PASS（91/94/96 字、2 段、无标题/列表/编号/表格/内部术语），确认没有变成合规腔。
 
 **gate 核心来源核对**：[gate-core-audit-2026-12-02.md](gate-core-audit-2026-12-02.md)。14 组核心对照逐条比对：14/14 来自原 128 道通过质检的 G 条目，0 条来自补充 R 条目，0 条踩中当轮 17 道拦截；无需替换，14 类齐全。gate 是快照副本，池变动后按 governance 第 9 节重跑。
 

@@ -19,7 +19,7 @@ load_when: 用户要系统练 / 说自己是新手 / 要复盘 / 问训练进度
 
 | 路径 | 周期 | 适合谁 | 核心章节 |
 |---|---|---|---|
-| 新手五阶段 | 约 10 周 | 第一次系统学 | 1–5 破障 / 6–12 内核 / 13–18 展示面 / 19–26 网聊 / 27–35 搭讪 |
+| 48 周路线 | 48 周 | 第一次系统学 | 入门 1–12 / 进阶 13–24 / 高手 25–36 / 大神 37–48 |
 | 搭讪突击 | 4 周 | 只卡在不敢开口 | 27、30、28–29、31–32、34、33 |
 | 网聊专项 | 4 周 | 能收号但聊死、约不出 | 19–25 |
 | 约会收尾 | 4 周 | 能约出但冷场、收不了尾 | 36、39–44 |
@@ -47,12 +47,12 @@ load_when: 用户要系统练 / 说自己是新手 / 要复盘 / 问训练进度
 
 用户要“学习计划 / 应该读哪些章节 / 从零系统学”时：
 
-1. 读 `references/learning_curriculum.json`，运行 `scripts/learning.ps1 plan`（统一门面为 `Richard.ps1 learn plan`）。
-2. 生成 `learning-plan.md`、`learning.json` 和 12 个 `weeks\week-XX-完整原文.md`；周包逐字包含当周所有主章，大章包含全部节文件。
+1. 主线：读 `references/mastery_path.json`（48 周路线）与 `references/learning_curriculum.json`（入门 43 章精读数据），运行 `Richard.ps1 train plan`，生成 `training.json` / `training-plan.md` / `training-weeks\`（48 周周包）。
+2. 旧精读线兼容：`scripts/learning.ps1 plan`（`Richard.ps1 learn plan`）只用于旧档或需要入门阶段原文包的场景，生成 `learning-plan.md` / `learning.json` / `weeks\`。
 3. 每周列清目标、必读章节、完整原文包、实战任务、输出与安全提醒；不得只给 ch69 或一句摘录。
-4. `learn status` 跟踪 `todo / reading / read / mastered`；read 必须有用户自己的复述或疑问，mastered 必须有陪练/真实行为证据。
+4. `train status` 跟踪 48 周进度；`learn status` 只用于旧精读线。
 5. 对话里用户要某章，仍按 2.1 整章输出；文件周包与对话整章输出是两种交付方式，都不能用摘要冒充原文。
-6. 新版入门阶段 43 主章是新手必修课；ch43–58、ch60–70 等按专项/后续阶段学习，不伪装成“已全部读完”。
+6. 入门阶段 43 主章是新手必修课；ch43–58、ch60–70 等按专项/后续阶段学习，不伪装成“已全部读完”。
 
 ### 2.0.1 单次任务格式
 
@@ -167,8 +167,8 @@ Richard.ps1 train done -DrillId D-M02
 | 维度 | 字段 | 取值 / 说明 |
 |---|---|---|
 | 时间 | ts | `yyyy-MM-dd HH:mm`，脚本自动写 |
-| 路径 | track | 新手五阶段 / 搭讪突击 / 网聊 / 约会收尾 / 外卖 / 进阶 |
-| 周次 | week | 1–12 |
+| 路径 | track | 48周路线（入门/进阶/高手/大神）/ 搭讪突击 / 网聊 / 约会收尾 / 外卖 |
+| 周次 | week | 1–48 |
 | 阶段 | phase | 破障 / 内核 / 展示面 / 网聊 / 搭讪 / 约会 / 收尾 / 关系 / 未开始 |
 | 任务 | task | T01、T02…，对应计划里的任务 |
 | 场景 | scene | 开场 / 搭讪 / 网聊 / 邀约 / 约会 / 收尾 / 关系 / 心态 / 其他 |
@@ -186,18 +186,23 @@ Richard.ps1 train done -DrillId D-M02
 ## 四、存储方式
 
 ```
-%USERPROFILE%\.natural-flow\training\
-  plans\YYYY-MM-DD-<路径>.md   # 训练计划正文（含原文摘录）
-  reviews.jsonl               # 每次复盘一条，追加写，不覆盖
-  state.json                  # 当前状态，脚本每次复盘后覆盖
-  state.md                    # 状态摘要（约 150 字，开机注入用）
+<RICHARD_FLOW_ROOT>\<user_id>\training\
+  training.json                 # 48 周进度（每周状态 + 章节 + drill）
+  training-plan.md              # 周计划 + 48 周总览
+  training-weeks\               # week-01 ~ week-48 主线包
+  reviews.jsonl                 # 每次复盘一条，追加写，不覆盖
+  state.json                    # 当前状态，脚本每次复盘后覆盖
+  state.md                      # 状态摘要（约 150 字，开机注入用）
+  assessment.json               # 首次评估（目标 / 级别 / 时间 / 限制）
+  skills.json                   # 能力地图缓存（派生，可重建）
+  commitment_events.jsonl       # 承诺事件，追加写
 ```
 
 规则：
 
 - `reviews.jsonl` 只追加，不修改历史；一个月以上仍保留。
 - `state.json` 由脚本计算，不手工改；`state.md` 由脚本同步生成。
-- 只存必要且脱敏的信息：代号、动作、反应、结果；不存真名、电话、微信、邮箱、住址、隐私原文。
+- 只存必要信息：代号、动作、反应、结果；不存私密照片、身份证号、住址门牌。
 - 环境不允许写用户目录时，明说“没有持久化”，可征得同意后用 `-TrainingRoot` 指到工作区。
 
 ## 五、状态跟踪逻辑
@@ -241,7 +246,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 ## 七、模型执行顺序
 
 1. 用户第一次要训练：先选路径；缺变量就问最多 3 个（卡点、每周时间、实战条件）。
-2. 出计划：按第二节五段结构，每条任务带“原文摘录（短引）”；计划正文写入 `training\plans\`（环境可写时）。
+2. 出计划：按第二节五段结构，每条任务带“原文摘录（短引）”；计划正文写入 `training\training-plan.md` 与 `training\training-weeks\`（环境可写时）。
 3. 用户报告练习结果：调 `self review` 记录，不只在对话里说“记住了”。
 4. 下一次出计划前：先跑 `self status`，有 `blocked` 先点模式，有 `ready_advance` 才加难度，`stale_days>7` 先问一句。
 5. 开机：`session-boot` 读 `training\state.md`，用一行摘要接上进度。

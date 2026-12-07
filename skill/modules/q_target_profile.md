@@ -9,7 +9,7 @@ source_layer: user_report
 
 # 目标对象档案（/档案，多对象 v2）
 
-> 用途：用户有**多个具体对象**、要「建档 / 读取 / 更新 / 看趋势 / 归档」时，用脚本真正读写 `%USERPROFILE%\.natural-flow\users\<user_id>\targets\`；未设置用户时兼容旧的 `targets\`。
+> 用途：用户有**多个具体对象**、要「建档 / 读取 / 更新 / 看趋势 / 归档」时，用脚本真正读写 `<RICHARD_FLOW_ROOT>\<user_id>\targets\`；未设置 `RICHARD_FLOW_ROOT` 时回退 `%USERPROFILE%\.natural-flow\users\<user_id>\targets\`，更旧的 `targets\` 继续兼容。
 > 层级是 **用户 → 对象 → 信息**：`<用户名>_<序号>_<自定义标签>`，例如 `Richard_1_海城160`、`Richard_2_皮城黑丝`。`Richard_1` 是稳定 ID，标签可改；`女生特征/聊天记录` 是信息类别，不是固定标签。
 > 这不是自动记忆：需要模型在对话开始时读取、在进展变化时更新；没有后台钩子。
 > 启用 Git 同步后，私有仓库是权威版本，本地是工作副本；读前 pull、写后 push。网页可直接编辑，离线 pending 与冲突必须明确报告。完整规则见 `protocols/continuity.md` 和 `scripts/git_sync.ps1`。
@@ -23,9 +23,9 @@ source_layer: user_report
 ## 目录与命名
 
 ```
-%USERPROFILE%\.natural-flow\
-  current-user.json                  # 当前用户代号，仅本机选择
-  users\Richard\
+<RICHARD_FLOW_ROOT>\                # 本仓库根；未设置时回退 %USERPROFILE%\.natural-flow
+  current-user.json                  # 当前用户代号，仅本机选择（不入库）
+  Richard\                           # user_id 目录（仓库布局；旧 users\Richard\ 兼容）
     user.json                        # Richard 的匿名用户元数据
     targets\
       _index.md                      # 显示 Richard_1_海城160 等完整展示键
@@ -33,7 +33,7 @@ source_layer: user_report
       Richard_2.md
       _state\Richard_1.md            # 可重建的动态摘要
       _archive\                      # 归档，不删除，序号不复用
-    training\                        # Richard 的评估、学习进度、复盘
+    training\                        # 评估、训练进度、复盘、周包
     self\self.md                     # Richard 自己的卡点
   targets\                           # 旧版无用户目录，继续兼容读取
 ```
@@ -111,7 +111,7 @@ updated: 2026-12-03 21:10
 
 ## 命令
 
-脚本：`scripts/profile.ps1`。设置当前用户后默认根目录为 `%USERPROFILE%\.natural-flow\users\<user_id>\targets\`；未设置时兼容旧的 `.natural-flow\targets\`。
+脚本：`scripts/profile.ps1`。设置当前用户后默认根目录为 `<RICHARD_FLOW_ROOT>\<user_id>\targets\`；未设置 `RICHARD_FLOW_ROOT` 时回退 `%USERPROFILE%\.natural-flow\users\<user_id>\targets\`，更旧的 `.natural-flow\targets\` 继续兼容。
 
 ```powershell
 # 初始化（建目录、_template、_index）
@@ -206,7 +206,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 - `FAIL target exists`：档案已存在；确认是否要覆盖，覆盖加 `-Force`，或者改用 `update`。
 - `FAIL target not found`：先 `list` 确认代号，或先 `create`。
 - `FAIL invalid stage`：只用 10 个枚举阶段，不自创。
-- 环境不允许写用户目录：明确告诉用户「当前环境不能写 `%USERPROFILE%\.natural-flow\targets\`」，不要假装已保存；可征得同意后用 `-Root` 指到工作区路径。
+- 环境不允许写用户目录：明确告诉用户「当前环境不能写 `<RICHARD_FLOW_ROOT>\<user_id>\targets\`」，不要假装已保存；可征得同意后用 `-Root` 指到工作区路径。
 
 ## 安全
 
@@ -218,7 +218,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 
 目标档案记她；自档记**使用者自己**的卡点，两个档案分开。
 
-- **存储**：`%USERPROFILE%\.natural-flow\self\self.md`。
+- **存储**：`<RICHARD_FLOW_ROOT>\<user_id>\self\self.md`。
 - **脚本**：`scripts/self_profile.ps1 add|list|read`。
 - **什么时候记**：用户说「没敢发/没敢约/没转场/临阵撤了/又怂了」，或描述了类似行为；用户说「别记」就不记。
 - **每条记**：日期；卡点（开场不敢开/聊热不敢约/约出不敢转场/临门退缩/其他）；当时的原话；后来怎么处理；结果。
@@ -227,7 +227,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 
 ### 训练复盘（另存，不混进自档）
 
-- **存储**：`%USERPROFILE%\.natural-flow\training\reviews.jsonl`（追加）+ `state.json` / `state.md`（状态）+ `plans\`（计划）。
+- **存储**：`<RICHARD_FLOW_ROOT>\<user_id>\training\reviews.jsonl`（追加）+ `state.json` / `state.md`（状态）+ `training-plan.md` / `training-weeks\`（计划）。
 - **命令**：`scripts/self_profile.ps1 review|review-list|status`，或统一门面 `Richard.ps1 self ...`。
 - **记录维度**：时间、路径、周次、阶段、任务、场景、我做了什么、对方反应、结果、自评 1–5、状态 1–5、证据、下次动作。
 - **状态跟踪**：连续 3 次同场景 ≤3 分 → 卡点；连续 3 次 ≥4 分 → 可进阶；7 天无复盘 → 停滞。

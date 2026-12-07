@@ -32,7 +32,12 @@ skill.yaml                        # 主路由表：触发词 / 意图匹配 / �
 │   ├── m_expression_style.md     # 表达风格 + 心法 + 情话生成
 │   ├── n_Richard_persona.md        # Richard 人格蒸馏（第一人称扮演）
 │   ├── o_Richard_theory.md         # 道层：理论体系总纲（底层认知/自然流/互动目的/心态内核）
-│   └── p_techniques.md           # 术+技术层：操作手册（展示面/网聊/搭讪/约会/收尾/关系）
+│   ├── p_techniques.md           # 术+技术层：操作手册（展示面/网聊/搭讪/约会/收尾/关系）
+│   ├── q_target_profile.md       # 目标对象档案（多对象 / 时间线 / 趋势 / 归档）
+│   ├── q_teaching_pool.md        # 教学示例池
+│   └── workplace_hierarchy.md    # 职场线边界与层级处理
+├── protocols/                    # 协议（coaching / continuity / training / mindset / session-boot 等）
+├── training/                     # 48 周内置训练库（4 阶段 × 12 周 × 7 天）
 ├── references/
 │   ├── book/                     # ★ 一手教材知识库
 │   │   ├── INDEX.md              # 70 章 + 69 节目录索引
@@ -50,12 +55,17 @@ skill.yaml                        # 主路由表：触发词 / 意图匹配 / �
 │   └── materials/                # 课程原文（迷男方法、寒江雪邮件、课程转写，37 文件）
 ├── decision_trees/
 │   ├── approach_flow.md          # 搭讪场景决策树
-│   └── date_flow.md              # 约会转场决策树
+│   ├── date_flow.md              # 约会转场决策树
+│   └── triage.md                 # 场景分诊决策树
 ├── templates/scripts.json        # 话术库：book_quotes 20 条 + 9 个场景模板
 ├── index/
 │   ├── cross_mapping.csv         # Richard 体系内部对照表
 │   ├── multi_mentor_cross.md     # Richard 体系 × 8 主题内部对照
-│   └── case_card_chapter_material.csv  # 案例 ↔ 卡片 ↔ 章节 ↔ 原始素材
+│   ├── case_card_chapter_material.csv  # 案例 ↔ 卡片 ↔ 章节 ↔ 原始素材
+│   ├── module_catalog.json       # 模块目录（机器可读）
+│   ├── recall_index.json         # 检索索引（build_recall_index.ps1 生成）
+│   ├── token_budget.md           # 上下文预算
+│   └── coverage-2026-12-01.md    # 覆盖率盘点
 ├── evals/                        # 评测（questions_25.md / questions.json / rubric.md）
 ├── scripts/validate.ps1          # 结构与一致性自检（启用前必跑）
 ├── scripts/ingest.ps1            # inbox 素材解析、查重、卡片草稿脚手架

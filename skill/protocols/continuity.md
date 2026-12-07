@@ -10,19 +10,18 @@ load_when: 给个性化建议、复盘、指定对象、继续训练或跨会话
 
 - 用途：让指导基于用户本人的目标、限制、真实行为、学习进度，以及具体对象的时间线；不是每次重新问一遍，也不是假装自动记住。
 - 层级固定为 **用户 → 对象 → 信息**：抽象格式为 `<用户名>_<序号>_<自定义显示标签>`。`a / a_1 / a_2` 只是示例；实际可为 `Richard_1_海城160`、`Richard_2_皮城黑丝`。稳定对象 ID 是 `Richard_1`，显示标签可改且不影响历史。`女生特征 / 聊天记录` 是信息类别，通过 `-Info` 或旧兼容写法 `a_1_女生特征` 使用，不是第三段的固定含义。
-- 数据源（当前用户根为 `%USERPROFILE%\.natural-flow\users\<user_id>\`）：
+- 数据源（当前用户根为 `<RICHARD_FLOW_ROOT>\<user_id>\`；未设置 `RICHARD_FLOW_ROOT` 时回退 `%USERPROFILE%\.natural-flow\users\<user_id>\`）：
   - `training\assessment.json`：当前用户评估、目标、优势、限制、偏好；
-  - `training\learning.json` + `training\learning-plan.md`：43 章新手必修课、阅读/掌握状态、完整原文周包、`review_stage / next_review` 复习队列；
-  - `training\reviews.jsonl` + `training\state.json/.md`：历次训练复盘、根因、纠正、下一步；
-  - `training\skills.json`：8 维能力地图缓存（派生，可删、可重建，不同步）；
-  - `training\commitment_events.jsonl`：承诺事件（追加写，随 Git 同步）；当前承诺由事件派生，不直接改 JSON；
   - `training\training.json` + `training\training-plan.md` + `training\training-weeks\`：48 周主线（原理 + 行为 + 心法 + 复盘）；
-  - `training\learning.json` / `training\field.json`：旧版兼容数据，不再作为独立路线呈现；
+  - `training\reviews.jsonl` + `training\state.json/.md`：历次训练复盘、根因、纠正、下一步；
+  - `training\skills.json`：8 维能力地图缓存（派生，可重建；随仓库同步）；
+  - `training\commitment_events.jsonl`：承诺事件（追加写，随 Git 同步）；当前承诺由事件派生，不直接改 JSON；
+  - `training\learning.json` / `training\field.json`：旧版兼容数据（入门 43 章精读 / 8 周行为线），不再作为独立路线呈现；新用户不生成；
   - `targets\<a_1>.md` + `targets\_state\<a_1>.md`：具体对象的女生特征、聊天/互动时间线、阶段、边界与下一步；
   - `self\self.md`：用户自己的卡点。
-- 未设置当前用户时，旧的 `%USERPROFILE%\.natural-flow\training\` 与 `targets\` 继续兼容；一旦设置用户，默认读写该用户目录。显式 `-Root/-TrainingRoot` 仍优先，用于旧档、迁移和测试。
-- 启用 Git 同步后，**独立私有仓库是权威版本，本地 `users\` 是工作副本**。读取按 60 秒节流拉取，写入前再同步，成功写入后自动提交并推送。`PENDING SYNC` 表示只在本地，`CONFLICT` 表示必须先解决冲突，均不能声称已云端保存。
-- 不同步完整原文周包、`_state`、快照、缓存、设备配置、凭据和媒体附件。新设备用 `Richard.ps1 sync restore -Repo <私有仓库> -UserId a` 恢复，再运行 `sync rebuild-derived` 重建可派生状态。
+- 未设置当前用户时，只读兼容旧的 `<根>\training\` 与 `<根>\targets\`；设置用户后默认读写 `<根>\<user_id>\`。显式 `-Root/-TrainingRoot` 仍优先，用于旧档、迁移和测试。
+- 启用 Git 同步后，**独立私有仓库是权威版本，仓库检出是工作副本**（本地唯一副本就是仓库本身）。读取按 60 秒节流拉取，写入前再同步，成功写入后自动提交并推送。`PENDING SYNC` 表示只在本地，`CONFLICT` 表示必须先解决冲突，均不能声称已云端保存。
+- 同步范围：`user.json`、`targets`（含 `_state` / `_index`）、`training`（含 `training-weeks` 周包、`learning`、`reviews`、`state`、`assessment`、`skills.json`、`commitment_events`）、`self`、`events`；不同步 `logs` / `snapshots` / `tmp` / `lock`、本机配置与凭据。新设备用 `Richard.ps1 sync restore -Repo <私有仓库> -UserId Richard` 恢复，再运行 `sync rebuild-derived` 重建可派生状态。
 - 硬规则：目标对象档案记“她和这段关系”，训练档案记“用户的动作与学习”，自档记“用户卡点”，不得混写。`a_1` 与 `a_2` 隔离，不同用户的同名对象也隔离；信息键不得被当作新的建档代号。
 - 失败条件：没读档案却声称记得；把 a_1 的事实用于 a_2；把 a 用户的信息用于 b；用一次回复推断长期兴趣；无证据自动升级关系阶段；写入失败仍说已保存。
 

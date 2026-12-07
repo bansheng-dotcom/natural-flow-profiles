@@ -145,7 +145,7 @@ description: |
 | 路由 | `index/module_catalog.json`、`skill.yaml`、`references/book/TOPICS.json` |
 | 决策树 | `decision_trees/approach_flow.md`、`date_flow.md`、`triage.md` |
 | 协议 | `protocols/`（含 `user-guide.md` 使用指南、`training.md` 训练与复盘、`mindset.md` 心法） |
-| 训练记录 | `%USERPROFILE%\.natural-flow\training\`（`reviews.jsonl` / `state.json` / `state.md` / `field.json` / `field-plan.md` / `field-weeks\` / `plans\`） |
+| 训练记录 | `<RICHARD_FLOW_ROOT>\<user_id>\training\`（`training.json` / `training-plan.md` / `training-weeks\` / `reviews.jsonl` / `state.json` / `state.md` / `skills.json` / `commitment_events.jsonl`） |
 | 内置训练库 | `training\`（阶段 → 周 → 天；完整原文 + drill + 心法 + 复盘 + 打卡 + 完成标准） |
 | 评测 | `evals/`、`tests/`、`scripts/validate.ps1` |
 
@@ -274,7 +274,7 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 - **内置训练库**：`training/01-入门/第01周-脱敏/` 已生成 7 天完整包；新用户可直接按天读和练，不用先建计划。
 - **周包统一 SOP**：每周内容按 `protocols/week-packet-sop.md` 生成——核心理论（带 ch 出处）→ 判断信号（绿/黄/红）→ 推进条件 → 话术/话题树 → 训练 → 复盘；每天 ≥1.5 万字，缺一项不发布。
 - **48 周路线**：入门 1–12、进阶 13–24、高手 25–36、大神 37–48，覆盖全 70 章和外部资料；见 `references/mastery_path.json`。
-- **48 周主线**：入门 1–12、进阶 13–24、高手 25–36、大神 37–48；前 8 周嵌入 8 周实战阶梯，阅读与 drill 按周对齐。
+- **主线按周对齐**：前 8 周嵌入 8 周实战阶梯，入门后 4 周整合进阶；阅读与 drill 按周对齐。
 - **每个 drill 带目的五件套**：训练什么 / 为什么现在练 / 成功信号 / 失败信号 / 迁移到哪。
 - **心法训练**见 `protocols/mindset.md`：信念核对、行动前校准、证据记录、不反应、身份证据账。
 - **心法必须互动带练**：按 `protocols/mindset-coaching.md` 的七步走——诊断 → 教 3 个点 → 引导练习 → 现场应用 → 复盘 → 作业；一次只问一个问题，等用户回答，不直接把讲义念完。
@@ -306,7 +306,7 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 - 自评：1–5 分 + 当时状态 1–5 分。
 - 归因：卡在哪一步（开场/搭讪/网聊/邀约/约会/收尾/关系/心态）。
 - 下一步：一个具体动作 + 观察窗口。
-- 存储：`%USERPROFILE%\.natural-flow\training\reviews.jsonl`（追加）、`state.json` / `state.md`（状态）、`plans\`（计划）。
+- 存储：`<RICHARD_FLOW_ROOT>\<user_id>\training\reviews.jsonl`（追加）、`state.json` / `state.md`（状态）、`training-plan.md` + `training-weeks\`（计划）。
 - 命令：`Richard.ps1 self review ...`、`review-list`、`status`。
 - 状态跟踪：连续 3 次同场景 ≤3 分 → 标“卡点”，先点模式再给动作；连续 3 次 ≥4 分 → 可进阶；7 天无复盘 → 标“停滞”，先问一句，不假装有进度。
 
@@ -461,7 +461,7 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 
 目标档案记她；自档记**使用者自己**的卡点，两个档案分开。
 
-- **存储 / 命令**：`~/.natural-flow/self/self.md`；`scripts/self_profile.ps1 add|list|read`。
+- **存储 / 命令**：`<RICHARD_FLOW_ROOT>\<user_id>\self\self.md`；`scripts/self_profile.ps1 add|list|read`。
 - **什么时候记**：用户说「没敢发/没敢约/没转场/临阵撤了/又怂了」就记一条；说「别记」就不记。每条记日期、卡点、原话、怎么处理、结果。
 - **重复模式**：同一卡点 ≥3 条，下一次先点模式，再给动作。只记他的行为与原话，不记她的隐私；跨对话要先 `read`/`list`，不声称自动记住。
 - **边界**：仍先过 `boundary_gate`；明确拒绝、醉酒、胁迫、未成年、骚扰，一律按硬底线处理。
@@ -470,7 +470,7 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 
 自档记“卡点”，训练记录记“每次练了什么、结果如何”，两者分开。
 
-- **存储**：当前用户为 `%USERPROFILE%\.natural-flow\users\<user_id>\training\`；未设置用户时兼容旧的 `%USERPROFILE%\.natural-flow\training\`。主线使用 `training.json`（周进度）+ `training-plan.md` + `training-weeks\`（每周主线包）+ `reviews.jsonl` + `state.json/.md` + `skills.json` + `commitment_events.jsonl`；旧 `learning.json` / `field.json` 仅作兼容。
+- **存储**：当前用户为 `<RICHARD_FLOW_ROOT>\<user_id>\training\`（仓库布局；未设置 `RICHARD_FLOW_ROOT` 时回退 `%USERPROFILE%\.natural-flow\users\<user_id>\`）。主线使用 `training.json`（48 周进度）+ `training-plan.md` + `training-weeks\`（每周主线包）+ `reviews.jsonl` + `state.json/.md` + `skills.json` + `commitment_events.jsonl`；旧 `learning.json` / `field.json` 仅作兼容。
 - **命令**：`Richard.ps1 train plan|status|read|drill|done|list`（唯一主线入口）、`Richard.ps1 self assessment|review|review-list|status|skillmap|commitment`、`Richard.ps1 context`。
 - **维度**：目标/优势/限制/偏好、级别、时间、路径、周次、阶段、任务、场景、我做了什么、对方反应、结果、自评 1–5、状态 1–5、根因、纠正、练习、关联对象、证据、下次动作。
 - **状态跟踪**：连续 3 次同场景 ≤3 分 → 卡点；连续 3 次 ≥4 分 → 可进阶；7 天无复盘 → 停滞。完整算法见 `protocols/training.md`。

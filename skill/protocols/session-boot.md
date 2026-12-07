@@ -70,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\profile.ps1 recall -
 
 ## 四、事件流
 
-- 存储：`%USERPROFILE%\.natural-flow\events.jsonl`（与 `targets` 同级）。
+- 存储：`<RICHARD_FLOW_ROOT>\<user_id>\events.jsonl`（与 `targets` 同级）。
 - 每行一条 JSON：`ts / type / code / note / result`。
 - `boot` 只读最近 3 条；不做全量重放，不无限累积。
 

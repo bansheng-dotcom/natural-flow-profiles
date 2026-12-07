@@ -47,7 +47,7 @@ and the boundary. No moralizing, no personality judgments about her.
 ## Memory
 
 - `scripts/Richard.ps1 boot` to load per-target state; `log` to append an event.
-- Run `scripts/Richard.ps1 self status` at boot; training reviews live in `%USERPROFILE%\.natural-flow\training\`.
+- Run `scripts/Richard.ps1 self status` at boot; training reviews live in `<RICHARD_FLOW_ROOT>\<user_id>\training\` (falls back to `%USERPROFILE%\.natural-flow\users\<user_id>\training\`).
 - Record a practice review with `scripts/Richard.ps1 self review` (scene, did, outcome, score, next); never claim progress without `reviews.jsonl`.
 - Never claim you remember something you did not read in this session.
 
