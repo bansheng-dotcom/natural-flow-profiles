@@ -1,0 +1,132 @@
+{
+  "schema": "mastery-path-v1",
+  "goal": "从入门到能稳定独立执行、能教人、能长期维持的高手；覆盖《自然流·救赎之道》全 70 章与外部资料",
+  "total_weeks": 48,
+  "daily_structure": [
+    "原理：当天要读的完整原文（按章节/节拆分，不摘要）",
+    "训练：1 个 drill，10 组（早晚各 5 组），含完整 A/B 对话、失败分支",
+    "心法：1 个 5 分钟动作（信念核对/行动前校准/证据记录/不反应/身份证据账）",
+    "复盘：3 行事实 + 1 个纠正 + 1 个明日动作",
+    "监督：每日打卡（读/练/心法/记录/卡点）",
+    "完成标准：当天可打勾，周验收可量化"
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "入门",
+      "weeks": "1-12",
+      "goal": "从不敢开口到能稳定完成开场、意图表达、截停、约会、同意版收尾",
+      "chapters": ["ch01-ch42", "ch59"],
+      "volume": { "min_sets_per_day": 10, "min_sets_week": 70, "recommended_sets_week": 84 },
+      "exit_criteria": [
+        "8 维技能地图至少 3 项达到 3/5",
+        "每周完成 ≥70 组，连续 4 周不跌破 50 组",
+        "30 秒搭讪 ≥20 次，截停 1 分钟 ≥10 次",
+        "完成 ≥2 场约会",
+        "被拒绝后停止 100%，0 次施压"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "进阶",
+      "weeks": "13-24",
+      "goal": "从能做进阶到能稳定处理复杂现场：私密空间、特殊类型、ASD、外卖、框架",
+      "chapters": ["ch43-ch58", "ch60-ch70"],
+      "volume": { "min_sets_per_day": 12, "min_sets_week": 84, "recommended_sets_week": 100 },
+      "exit_criteria": [
+        "8 维技能地图至少 5 项达到 4/5",
+        "每周完成 ≥84 组，连续 4 周",
+        "完成 ≥10 场约会，≥3 次同意版收尾",
+        "能处理废测、转场、私密空间、长期关系",
+        "0 次边界违规"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "高手",
+      "weeks": "25-36",
+      "goal": "从稳定进阶到高效、可复制：案例拆解、专项弱点、48 卡、50 案例",
+      "chapters": ["ch60-ch70", "48 cards", "50 cases", "UPGRADE-2026-12-04 materials"],
+      "volume": { "min_sets_per_day": 15, "min_sets_week": 100, "recommended_sets_week": 120 },
+      "exit_criteria": [
+        "8 维技能地图至少 6 项达到 4/5",
+        "每周完成 ≥100 组，连续 4 周",
+        "完成 ≥30 场约会或等量深度互动",
+        "能独立写出一份六层复盘并给出纠正",
+        "完成 3 个自己的案例拆解"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "大神",
+      "weeks": "37-48",
+      "goal": "从高效进阶到能教、能长期稳定、能构建生活形态",
+      "chapters": ["ch60-ch70 deep", "teaching", "life form", "long-term relationship", "ethics"],
+      "volume": { "min_sets_per_day": 15, "min_sets_week": 100, "recommended_sets_week": 120 },
+      "exit_criteria": [
+        "核心维度达到 5/5",
+        "能带一个新手完成 4 周训练并复盘",
+        "有稳定的生活形态和社交圈",
+        "长期关系或自主选择的生活方式稳定 3 个月",
+        "0 次边界违规，能明确说出自己的边界"
+      ]
+    }
+  ],
+  "weekly_outline": [
+    { "week": 1, "phase": 1, "theme": "脱敏：被注意的恐惧", "chapters": ["ch01", "ch02", "ch03"], "focus": "对视/打招呼/30秒搭讪" },
+    { "week": 2, "phase": 1, "theme": "意图表达：不再躲藏", "chapters": ["ch27", "ch28", "ch30"], "focus": "说明来意/直接表达兴趣" },
+    { "week": 3, "phase": 1, "theme": "即时行动：夺回气场", "chapters": ["ch29", "ch33"], "focus": "3秒出手/被拒后不追加" },
+    { "week": 4, "phase": 1, "theme": "打开率：假定熟识度与截停", "chapters": ["ch31", "ch32"], "focus": "截停1分钟/先给信息再提问" },
+    { "week": 5, "phase": 1, "theme": "男人框架：非语言与边界", "chapters": ["ch06", "ch07", "ch08", "ch13"], "focus": "眼神/尾音/肢体/边界" },
+    { "week": 6, "phase": 1, "theme": "上钩感知：现场校准", "chapters": ["ch09", "ch10", "ch11", "ch12"], "focus": "可见信号/加注维持降级" },
+    { "week": 7, "phase": 1, "theme": "约会与情绪共鸣", "chapters": ["ch36", "ch37", "ch38"], "focus": "2场约会/情绪共鸣/赋予资格" },
+    { "week": 8, "phase": 1, "theme": "同意版收尾：确认、推进、停止", "chapters": ["ch41", "ch42"], "focus": "确认意愿/拒绝即停/安全送别" },
+    { "week": 9, "phase": 1, "theme": "展示面与资源", "chapters": ["ch14", "ch15", "ch16", "ch17", "ch18"], "focus": "3张真实照片/1条真实生活" },
+    { "week": 10, "phase": 1, "theme": "网聊与邀约", "chapters": ["ch19", "ch20", "ch21", "ch22", "ch23", "ch24", "ch25", "ch26"], "focus": "她我我们/具体邀约" },
+    { "week": 11, "phase": 1, "theme": "约会结构与转场", "chapters": ["ch39", "ch40"], "focus": "30分钟约会/转场前确认" },
+    { "week": 12, "phase": 1, "theme": "特殊场景、边界与长期整合", "chapters": ["ch04", "ch05", "ch34", "ch35", "ch59"], "focus": "毕业复盘/下一个4周专项" },
+    { "week": 13, "phase": 2, "theme": "私密空间与同意", "chapters": ["ch43"], "focus": "私密空间节奏/同意确认" },
+    { "week": 14, "phase": 2, "theme": "特殊类型女生（上）", "chapters": ["ch44-01", "ch44-02", "ch44-03", "ch44-04", "ch44-05"], "focus": "假兴趣/保守/A9/高冷" },
+    { "week": 15, "phase": 2, "theme": "特殊类型女生（下）", "chapters": ["ch44-06", "ch44-07", "ch44-08", "ch44-09"], "focus": "放鸽子/少妇/rapper/超模" },
+    { "week": 16, "phase": 2, "theme": "ASD 与赋予资格", "chapters": ["ch45", "ch46"], "focus": "最后抵抗/资格合理化" },
+    { "week": 17, "phase": 2, "theme": "外卖理念", "chapters": ["ch47"], "focus": "低成本高效率收尾" },
+    { "week": 18, "phase": 2, "theme": "外卖完整流程", "chapters": ["ch48"], "focus": "邀约到执行" },
+    { "week": 19, "phase": 2, "theme": "外卖四大变体", "chapters": ["ch49-01", "ch49-02", "ch49-03", "ch49-04", "ch49-05"], "focus": "零成本/跨省/邻居/夜店" },
+    { "week": 20, "phase": 2, "theme": "外卖特殊问题", "chapters": ["ch50"], "focus": "翻车与极端案例" },
+    { "week": 21, "phase": 2, "theme": "框架与废测", "chapters": ["ch51", "ch52"], "focus": "现实感定义权/通过废测" },
+    { "week": 22, "phase": 2, "theme": "框架博弈", "chapters": ["ch53", "ch54"], "focus": "打断/重构/去魅/资格" },
+    { "week": 23, "phase": 2, "theme": "框架长期修炼", "chapters": ["ch55", "ch56"], "focus": "稳定框架/猫线理论" },
+    { "week": 24, "phase": 2, "theme": "红绿灯与长期关系", "chapters": ["ch57", "ch58"], "focus": "筛选地图/长期框架" },
+    { "week": 25, "phase": 3, "theme": "案例拆解：假兴趣女+网红", "chapters": ["ch60"], "focus": "一致性/支配路径" },
+    { "week": 26, "phase": 3, "theme": "案例拆解：阴阳双案+高冷破冰", "chapters": ["ch61"], "focus": "阳属性/阴属性/对视博弈" },
+    { "week": 27, "phase": 3, "theme": "案例拆解：保守女+闺蜜", "chapters": ["ch62"], "focus": "保守女/双人game" },
+    { "week": 28, "phase": 3, "theme": "案例拆解：更多标杆", "chapters": ["ch63"], "focus": "案例复盘" },
+    { "week": 29, "phase": 3, "theme": "案例拆解：更多标杆", "chapters": ["ch64"], "focus": "案例复盘" },
+    { "week": 30, "phase": 3, "theme": "案例拆解：更多标杆", "chapters": ["ch65"], "focus": "案例复盘" },
+    { "week": 31, "phase": 3, "theme": "案例拆解：更多标杆", "chapters": ["ch66"], "focus": "案例复盘" },
+    { "week": 32, "phase": 3, "theme": "案例拆解：更多标杆", "chapters": ["ch67"], "focus": "案例复盘" },
+    { "week": 33, "phase": 3, "theme": "案例拆解：更多标杆", "chapters": ["ch68"], "focus": "案例复盘" },
+    { "week": 34, "phase": 3, "theme": "心态与蜕变", "chapters": ["ch69"], "focus": "训练心态/行动公式" },
+    { "week": 35, "phase": 3, "theme": "全书整合", "chapters": ["ch70"], "focus": "体系整合" },
+    { "week": 36, "phase": 3, "theme": "专项弱点与 48 卡", "chapters": ["48 cards", "50 cases"], "focus": "按弱点抽卡/案例对照" },
+    { "week": 37, "phase": 4, "theme": "高频实战：开场量", "chapters": ["ch27", "ch28", "ch30"], "focus": "100+ 开场/周" },
+    { "week": 38, "phase": 4, "theme": "高频实战：截停与对话", "chapters": ["ch31", "ch32"], "focus": "截停/信息交换" },
+    { "week": 39, "phase": 4, "theme": "高频实战：邀约", "chapters": ["ch23", "ch26"], "focus": "具体时间地点" },
+    { "week": 40, "phase": 4, "theme": "高频实战：约会结构", "chapters": ["ch38", "ch39"], "focus": "约会弧线" },
+    { "week": 41, "phase": 4, "theme": "高频实战：转场与收尾", "chapters": ["ch41", "ch42"], "focus": "同意版推进" },
+    { "week": 42, "phase": 4, "theme": "高频实战：长期关系", "chapters": ["ch56", "ch58"], "focus": "长期框架/冲突修复" },
+    { "week": 43, "phase": 4, "theme": "生活形态与展示面", "chapters": ["ch14", "ch15", "ch16", "ch17"], "focus": "真实生活形态" },
+    { "week": 44, "phase": 4, "theme": "社交圈与资源", "chapters": ["ch17", "ch25"], "focus": "渠道/圈子" },
+    { "week": 45, "phase": 4, "theme": "个人品牌与教学输出", "chapters": ["ch31", "ch70"], "focus": "输出/带人" },
+    { "week": 46, "phase": 4, "theme": "案例复盘与输出", "chapters": ["ch60", "ch61", "ch62"], "focus": "写自己的案例" },
+    { "week": 47, "phase": 4, "theme": "教学带人", "chapters": ["ch69", "ch70"], "focus": "带新手 4 周" },
+    { "week": 48, "phase": 4, "theme": "毕业考核与下一阶段", "chapters": ["all"], "focus": "毕业复盘/长期计划" }
+  ],
+  "coverage": {
+    "phase1": "ch01-ch42 + ch59（43 章）",
+    "phase2": "ch43-ch58 + ch60-ch70（27 章）",
+    "phase3": "ch60-ch70 案例深读 + 48 卡 + 50 案例 + 外部资料",
+    "phase4": "全 70 章应用 + 教学 + 生活形态 + 长期关系",
+    "note": "48 周覆盖全 70 章；每周只精读当周章节，完整原文由生成器按天拆入每日包，不要求一次读完 70 章。"
+  }
+}
