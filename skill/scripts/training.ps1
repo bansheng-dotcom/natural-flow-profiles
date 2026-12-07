@@ -103,6 +103,68 @@ function Find-DrillWeek($curriculum, [string]$id) {
     }
     return 0
 }
+function Get-TrackCurriculum($baseCurriculum) {
+    $masteryPath = Join-Path $PSScriptRoot "..\references\mastery_path.json"
+    if (-not (Test-Path $masteryPath)) { return $baseCurriculum }
+    $mastery = $null
+    try { $mastery = Read-Utf8 $masteryPath | ConvertFrom-Json } catch { return $baseCurriculum }
+    if (-not $mastery -or -not $mastery.weekly_outline) { return $baseCurriculum }
+    $libRoot = Join-Path (Split-Path $PSScriptRoot -Parent) "training"
+    $weeks = @()
+    foreach ($o in @($mastery.weekly_outline)) {
+        $wn = [int]$o.week
+        $existing = @($baseCurriculum.weeks | Where-Object { [int]$_.week -eq $wn } | Select-Object -First 1)
+        if ($existing.Count -gt 0) { $weeks += $existing[0]; continue }
+        $phaseName = ""
+        foreach ($p in @($mastery.phases)) { if ([int]$p.phase -eq [int]$o.phase) { $phaseName = [string]$p.name } }
+        $phaseDirName = ""
+        $weekDirName = ""
+        if (Test-Path $libRoot) {
+            foreach ($pd in @(Get-ChildItem $libRoot -Directory -ErrorAction SilentlyContinue)) {
+                if ($pd.Name -match ('^0?' + [int]$o.phase + '-')) {
+                    $phaseDirName = $pd.Name
+                    foreach ($wd in @(Get-ChildItem $pd.FullName -Directory -ErrorAction SilentlyContinue)) {
+                        if ($wd.Name -match ('^第0?' + $wn + '周-')) { $weekDirName = $wd.Name }
+                    }
+                }
+            }
+        }
+        $drills = @()
+        $mindset = @()
+        if ($weekDirName) {
+            $mainFile = Join-Path (Join-Path (Join-Path $libRoot $phaseDirName) $weekDirName) ("第" + ("{0:D2}" -f $wn) + "周-主线包.md")
+            if (Test-Path -LiteralPath $mainFile) {
+                $text = Read-Utf8 $mainFile
+                foreach ($m in [regex]::Matches($text, ('w' + $wn + '-[a-z]'))) { if ($drills -notcontains $m.Value) { $drills += $m.Value } }
+                foreach ($m in [regex]::Matches($text, 'D-M\d{2}')) { if ($mindset -notcontains $m.Value) { $mindset += $m.Value } }
+            }
+        }
+        $chapters = @()
+        foreach ($c in @($o.chapters)) {
+            $cs = [string]$c
+            if ($cs -match '^ch\d{2}$' -and $chapters -notcontains $cs) { $chapters += $cs }
+        }
+        $weeks += [pscustomobject]@{
+            week = $wn
+            phase = $phaseName
+            folder = ($phaseDirName + "/" + $weekDirName)
+            goal = ([string]$o.theme + "；focus：" + [string]$o.focus)
+            reading = [pscustomobject]@{ chapters = $chapters; why = [string]$o.focus; output = "读完用自己的话写 3 行：概念 / 自己的例子 / 可练动作" }
+            drills = $drills
+            mindset = $mindset
+            daily = "见本周材料里的 7 个每日包"
+            acceptance = ("按本周《第" + ("{0:D2}" -f $wn) + "周-测评.md》验收")
+            review = "3 行事实 + 1 个纠正 + 1 个明日动作"
+            safety = "任何拒绝、犹豫后收回、要离开、醉酒或意识不清立即停止；不施压"
+            volume = $null
+        }
+    }
+    return [pscustomobject]@{
+        schema = [string]$baseCurriculum.schema
+        track = "48周路线（入门 1–12 / 进阶 13–24 / 高手 25–36 / 大神 37–48）"
+        weeks = $weeks
+    }
+}
 function New-Progress($curriculum) {
     $weeks = [ordered]@{}
     foreach ($w in $curriculum.weeks) {
@@ -142,27 +204,27 @@ function Get-Progress($curriculum) {
             foreach ($m in @($w.mindset)) { $mindset[[string]$m] = [pscustomobject]@{ count = 0; target = 7; note = ""; updated = "" } }
             $newWeek = [ordered]@{ status = "todo"; reading = $reading; drills = $drills; mindset = $mindset }
             if ($progress.weeks -is [System.Collections.IDictionary]) { $progress.weeks[$wk] = $newWeek }
-            else { $progress.weeks | Add-Member -NotePropertyName $wk -NotePropertyValue ([pscustomobject]$newWeek) }
+            else { $progress.weeks | Add-Member -MemberType NoteProperty -Name $wk -Value ([pscustomobject]$newWeek) }
         } else {
             foreach ($c in @(Get-ReadingChapterIds $w.reading)) {
                 if ($null -eq (Get-ChildEntry $wp.reading ([string]$c))) {
                     $entry = [ordered]@{ status = "todo"; summary = ""; updated = "" }
                     if ($wp.reading -is [System.Collections.IDictionary]) { $wp.reading[[string]$c] = $entry }
-                    else { $wp.reading | Add-Member -NotePropertyName ([string]$c) -NotePropertyValue ([pscustomobject]$entry) }
+                    else { $wp.reading | Add-Member -MemberType NoteProperty -Name ([string]$c) -Value ([pscustomobject]$entry) }
                 }
             }
             foreach ($d in @($w.drills)) {
                 if ($null -eq (Get-ChildEntry $wp.drills ([string]$d))) {
                     $entry = [ordered]@{ status = "todo"; summary = ""; updated = "" }
                     if ($wp.drills -is [System.Collections.IDictionary]) { $wp.drills[[string]$d] = $entry }
-                    else { $wp.drills | Add-Member -NotePropertyName ([string]$d) -NotePropertyValue ([pscustomobject]$entry) }
+                    else { $wp.drills | Add-Member -MemberType NoteProperty -Name ([string]$d) -Value ([pscustomobject]$entry) }
                 }
             }
             foreach ($m in @($w.mindset)) {
                 if ($null -eq (Get-ChildEntry $wp.mindset ([string]$m))) {
                     $entry = [pscustomobject]@{ count = 0; target = 7; note = ""; updated = "" }
                     if ($wp.mindset -is [System.Collections.IDictionary]) { $wp.mindset[[string]$m] = $entry }
-                    else { $wp.mindset | Add-Member -NotePropertyName ([string]$m) -NotePropertyValue ([pscustomobject]$entry) }
+                    else { $wp.mindset | Add-Member -MemberType NoteProperty -Name ([string]$m) -Value ([pscustomobject]$entry) }
                 }
             }
         }
@@ -211,7 +273,7 @@ function Is-WeekComplete($curriculum, $progress, [int]$weekNumber) {
         $e = Get-ChildEntry $wp.drills ([string]$d)
         if ($null -eq $e -or [string]$e.status -ne "done") { return $false }
     }
-    if ((Get-MindsetTotal $wp) -lt 7) { return $false }
+    if (@($w.mindset).Count -gt 0 -and (Get-MindsetTotal $wp) -lt 7) { return $false }
     return $true
 }
 function Get-NextAction($curriculum, $progress) {
@@ -225,7 +287,7 @@ function Get-NextAction($curriculum, $progress) {
             $e = Get-ChildEntry $wp.drills ([string]$d)
             if ($null -eq $e -or [string]$e.status -ne "done") { return [pscustomobject]@{ type = "drill"; week = [int]$w.week; id = [string]$d } }
         }
-        if ((Get-MindsetTotal $wp) -lt 7) {
+        if (@($w.mindset).Count -gt 0 -and (Get-MindsetTotal $wp) -lt 7) {
             foreach ($m in @($w.mindset)) {
                 $e = Get-ChildEntry $wp.mindset ([string]$m)
                 if ($null -eq $e -or [int]$e.count -lt [int]$e.target) { return [pscustomobject]@{ type = "mindset"; week = [int]$w.week; id = [string]$m } }
@@ -522,31 +584,35 @@ function Build-Plan($curriculum, $drillMap) {
 $curriculum = Get-Curriculum
 $library = Get-DrillLibrary
 $drillMap = Get-DrillMap $library
+$trackCurriculum = Get-TrackCurriculum $curriculum
 
 if ($Action -eq "plan") {
     $progress = Build-Plan $curriculum $drillMap
+    $trackProgress = Get-Progress $trackCurriculum
+    $trackProgress.track = [string]$trackCurriculum.track
+    Save-Progress $trackProgress
     $readingCount = 0
     $drillCount = 0
     foreach ($w in $curriculum.weeks) {
         $readingCount += @($w.reading.chapters).Count
         $drillCount += @($w.drills).Count
     }
-    Write-Output ("OK training plan weeks=" + @($curriculum.weeks).Count + " reading=" + $readingCount + " drills=" + $drillCount + " dir=" + $TrainingRoot)
+    Write-Output ("OK training plan weeks=" + @($curriculum.weeks).Count + " reading=" + $readingCount + " drills=" + $drillCount + " total_weeks=" + @($trackCurriculum.weeks).Count + " dir=" + $TrainingRoot)
     Invoke-ProfileSync -FlowRoot $flowRoot -Phase "after-write" -UserId $UserId -EffectiveRoot $TrainingRoot -Offline:$Offline | Out-Null
     exit 0
 }
 
-$progress = Get-Progress $curriculum
-$next = Get-NextAction $curriculum $progress
-$currentWeek = if ($next) { [int]$next.week } else { @($curriculum.weeks).Count }
+$progress = Get-Progress $trackCurriculum
+$next = Get-NextAction $trackCurriculum $progress
+$currentWeek = if ($next) { [int]$next.week } else { @($trackCurriculum.weeks).Count }
 
 if ($Action -eq "read") {
     if (-not $Chapter) { Fail "missing -Chapter ch01..ch59" }
     $ch = $Chapter.Trim().ToLower()
     if ($ch -match '^\d{1,2}$') { $ch = "ch" + ([int]$ch).ToString("00") }
     if ($ch -notmatch '^ch\d{2}$') { Fail ("invalid -Chapter: " + $Chapter) }
-    $targetWeek = Find-ChapterWeek $curriculum $ch
-    if ($targetWeek -le 0) { Fail ("chapter not in the 12-week main line: " + $ch) }
+    $targetWeek = Find-ChapterWeek $trackCurriculum $ch
+    if ($targetWeek -le 0) { Fail ("chapter not in the 48-week route: " + $ch) }
     if (-not $Status) { $Status = "read" }
     if ($Status -eq "read" -and -not $Summary) { Fail "marking read requires -Summary (your own explanation or question)" }
     Assert-Private $Summary "Summary"
@@ -555,9 +621,9 @@ if ($Action -eq "read") {
     $entry.status = $Status
     if ($Summary) { $entry.summary = $Summary }
     $entry.updated = NowStamp
-    $wp.status = if (Is-WeekComplete $curriculum $progress $targetWeek) { "done" } else { "doing" }
+    $wp.status = if (Is-WeekComplete $trackCurriculum $progress $targetWeek) { "done" } else { "doing" }
     Save-Progress $progress
-    $w = Get-Week $curriculum $targetWeek
+    $w = Get-Week $trackCurriculum $targetWeek
     $readDone = 0
     foreach ($c in @(Get-ReadingChapterIds $w.reading)) {
         $x = Get-ChildEntry $wp.reading ([string]$c)
@@ -570,11 +636,10 @@ if ($Action -eq "read") {
 
 if ($Action -eq "done") {
     if (-not $DrillId) { Fail "missing -DrillId (for example w1-a or D-M01)" }
-    if (-not $drillMap.ContainsKey($DrillId)) { Fail ("unknown drill: " + $DrillId) }
-    $targetWeek = Find-DrillWeek $curriculum $DrillId
-    if ($targetWeek -le 0) { Fail ("drill not in the 12-week main line: " + $DrillId) }
+    $targetWeek = Find-DrillWeek $trackCurriculum $DrillId
+    if ($targetWeek -le 0) { Fail ("drill not in the 48-week route: " + $DrillId) }
     $wp = Get-WeekProgress $progress $targetWeek
-    $w = Get-Week $curriculum $targetWeek
+    $w = Get-Week $trackCurriculum $targetWeek
     if (@($w.mindset) -contains $DrillId) {
         $entry = Get-ChildEntry $wp.mindset $DrillId
         $entry.count = [Math]::Min([int]$entry.target, [int]$entry.count + 1)
@@ -595,7 +660,7 @@ if ($Action -eq "done") {
         }
         Write-Output ("OK training drill " + $DrillId + " status=done week=" + $targetWeek + " done=" + $doneCount + "/" + @($w.drills).Count)
     }
-    $wp.status = if (Is-WeekComplete $curriculum $progress $targetWeek) { "done" } else { "doing" }
+    $wp.status = if (Is-WeekComplete $trackCurriculum $progress $targetWeek) { "done" } else { "doing" }
     Save-Progress $progress
     Invoke-ProfileSync -FlowRoot $flowRoot -Phase "after-write" -UserId $UserId -EffectiveRoot $TrainingRoot -Offline:$Offline | Out-Null
     exit 0
@@ -605,7 +670,14 @@ if ($Action -eq "drill") {
     $resolved = $DrillId
     if (-not $resolved -and $next) { $resolved = [string]$next.id }
     if (-not $resolved) { Fail "no drill available" }
-    if (-not $drillMap.ContainsKey($resolved)) { Fail ("unknown drill: " + $resolved) }
+    if (-not $drillMap.ContainsKey($resolved)) {
+        $wk = Find-DrillWeek $trackCurriculum $resolved
+        if ($wk -gt 0) {
+            Write-Output ("drill " + $resolved + " week=" + $wk + " 详见 training-weeks/week-" + ("{0:D2}" -f $wk) + "-主线.md 与本周材料")
+            exit 0
+        }
+        Fail ("unknown drill: " + $resolved)
+    }
     $drill = $drillMap[$resolved]
     if ($Json) {
         $obj = [ordered]@{
@@ -629,7 +701,7 @@ if ($Action -eq "drill") {
 
 if ($Action -eq "list") {
     if ($Week -gt 0) {
-        $w = Get-Week $curriculum $Week
+        $w = Get-Week $trackCurriculum $Week
         $wp = Get-WeekProgress $progress $Week
         Write-Output ("week=" + $Week + " " + $w.phase)
         foreach ($c in @(Get-ReadingChapterIds $w.reading)) {
@@ -645,7 +717,7 @@ if ($Action -eq "list") {
             Write-Output ("  mindset " + $m + " | " + $(if ($e) { [string]$e.count } else { 0 }) + "/7 | " + $drillMap[[string]$m].name)
         }
     } else {
-        foreach ($w in $curriculum.weeks) {
+        foreach ($w in $trackCurriculum.weeks) {
             $wp = Get-WeekProgress $progress ([int]$w.week)
             Write-Output ("第 " + $w.week + " 周 | " + $w.phase + " | " + $(if ($wp) { [string]$wp.status } else { "todo" }))
             foreach ($c in @(Get-ReadingChapterIds $w.reading)) {
@@ -666,7 +738,7 @@ if ($Action -eq "list") {
 }
 
 # status
-$weekObj = Get-Week $curriculum $currentWeek
+$weekObj = Get-Week $trackCurriculum $currentWeek
 $wp = Get-WeekProgress $progress $currentWeek
 $readDone = 0
 foreach ($c in @(Get-ReadingChapterIds $weekObj.reading)) {
