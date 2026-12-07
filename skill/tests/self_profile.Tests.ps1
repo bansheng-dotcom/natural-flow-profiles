@@ -129,8 +129,8 @@ $targetScript = Join-Path $PSScriptRoot "..\scripts\profile.ps1"
 & powershell -NoProfile -ExecutionPolicy Bypass -File $targetScript create -Root $targetsRoot -Code "a_2" -Stage "建立好感" -Interest 4 | Out-Null
 $linked = RunS @("review", "-Root", $selfRoot, "-TrainingRoot", $coachTr, "-Scene", "搭讪", "-TargetCode", "a_1", "-TargetStage", "建立好感", "-TargetInterest", "3", "-TargetNext", "本周内聊一次并约咖啡", "-Did", "说明来意后聊了三分钟", "-Reaction", "她主动问了一句做什么", "-Outcome", "收到联系方式", "-Score", "4", "-RootCause", "开场与浅沟通", "-Correction", "保持来意清楚，减少连续提问", "-Next", "下次只练话题信息交换")
 Check "review-target-linked" ($linked.Contains("OK target linked a_1") -and $linked.Contains("OK review")) $linked
-$a1Text = ReadF (Join-Path $targetsRoot "a_1.md")
-$a2Text = ReadF (Join-Path $targetsRoot "a_2.md")
+$a1Text = ReadF (Join-Path (Join-Path $targetsRoot "a_1") "profile.md")
+$a2Text = ReadF (Join-Path (Join-Path $targetsRoot "a_2") "profile.md")
 Check "target-timeline-updated" ($a1Text.Contains("训练复盘") -and $a1Text.Contains("她主动问了一句做什么") -and $a1Text.Contains("stage: 建立好感") -and $a1Text.Contains("next_action: 本周内聊一次并约咖啡")) $a1Text
 Check "other-target-isolated" (-not $a2Text.Contains("训练复盘") -and $a2Text.Contains("stage: 建立好感") -and -not $a2Text.Contains("本周内聊一次并约咖啡")) $a2Text
 $linkedReview = @(Get-Content (Join-Path $coachTr "reviews.jsonl") -Encoding UTF8 | Where-Object { $_.Trim() } | Select-Object -Last 1)[0] | ConvertFrom-Json
@@ -143,7 +143,7 @@ $fullKeyReview = RunS @("review", "-Root", $selfRoot, "-TrainingRoot", $coachTr,
 Check "review-full-info-key-linked" ($fullKeyReview.Contains("OK target linked a_1") -and $fullKeyReview.Contains("OK review")) $fullKeyReview
 $fullKeyLine = @(Get-Content (Join-Path $coachTr "reviews.jsonl") -Encoding UTF8 | Where-Object { $_.Trim() } | Select-Object -Last 1)[0] | ConvertFrom-Json
 Check "review-full-info-key-fields" ($fullKeyLine.user_id -eq "a" -and $fullKeyLine.target_code -eq "a_1" -and $fullKeyLine.target_info -eq "聊天记录") $fullKeyLine
-Check "full-key-does-not-create-target" (-not (Test-Path (Join-Path $targetsRoot "a_1_聊天记录.md"))) "pseudo target file exists"
+Check "full-key-does-not-create-target" (-not (Test-Path (Join-Path $targetsRoot "a_1_聊天记录.md")) -and -not (Test-Path (Join-Path $targetsRoot "a_1_聊天记录"))) "pseudo target file exists"
 $wrongReviewUser = RunS @("review", "-Root", $selfRoot, "-TrainingRoot", $coachTr, "-UserId", "b", "-Scene", "网聊", "-TargetCode", "a_1_聊天记录", "-Did", "x", "-Outcome", "y", "-Score", "3")
 Check "review-user-mismatch-rejected" ($wrongReviewUser.Contains("user mismatch")) $wrongReviewUser
 

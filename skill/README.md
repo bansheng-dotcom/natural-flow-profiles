@@ -159,6 +159,8 @@ scripts/quality_filter.py         # 独立质量筛：语义体量/配对/泄漏
 
 ## 使用
 
+默认以 Richard 本人第一人称回答；说「用默认方式 / 切回教练」可切回中性教练口吻。
+
 直接描述问题即可触发，例如：
 
 - 「帮我想个开场白」→ 路由到话术模板 + 搭讪模块
@@ -168,7 +170,7 @@ scripts/quality_filter.py         # 独立质量筛：语义体量/配对/泄漏
 
 **快捷指令**：`/诊断` `/搭讪` `/聊天` `/约会` `/展示面` `/复盘` `/教练` `/训练` `/挽回` `/档案` `/新手` `/Richard` 在 `skill.yaml` 里都有触发器。有触发器不等于平台级命令处理器；斜杠没被宿主传给技能时，自然语言等效。
 
-**目标对象档案**：`/档案` 走 `modules/q_target_profile.md` + `scripts/profile.ps1`。脚本默认读写 `~/.natural-flow/targets/`，首次 `init` 建目录，`create/read/update/list` 建档、读取、更新。**跨对话不是自动记忆**：需要开始聊某个对象时先 `read`/`list`，进展变化时 `update`；同机同用户目录才有效。
+**目标对象档案**：`/档案` 走 `modules/q_target_profile.md` + `scripts/profile.ps1`。脚本默认读写 `~/.natural-flow/targets/`，首次 `init` 建目录，`create/read/update/list` 建档、读取、更新。新布局是每个女生一个文件夹：`targets\Richard_1\profile.md` + `state.md`；旧版 `targets\Richard_1.md` 继续兼容。**跨对话不是自动记忆**：需要开始聊某个对象时先 `read`/`list`，进展变化时 `update`；同机同用户目录才有效。
 
 ## 二层检索（路由表没命中时）
 

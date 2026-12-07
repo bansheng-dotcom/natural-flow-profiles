@@ -24,10 +24,10 @@ Check "1 cli-help" ($h.code -eq 0 -and $h.out.Contains("Richard.ps1")) $h.out
 
 RunC @("profile", "init", "-Root", $targets) | Out-Null
 RunC @("profile", "create", "-Root", $targets, "-Code", $fx.code, "-Stage", $fx.stage, "-Interest", "4", "-Next", $fx.next_action) | Out-Null
-Check "2 profile-create" (Test-Path (Join-Path $targets ($fx.code + ".md"))) "missing profile"
+Check "2 profile-create" (Test-Path (Join-Path (Join-Path $targets $fx.code) "profile.md")) "missing profile"
 
 $st = RunC @("state", "-Root", $targets, "-Code", $fx.code)
-Check "3 state-file" ($st.code -eq 0 -and (Test-Path (Join-Path $targets ("_state\" + $fx.code + ".md")))) $st.out
+Check "3 state-file" ($st.code -eq 0 -and (Test-Path (Join-Path (Join-Path $targets $fx.code) "state.md"))) $st.out
 
 $sn = RunC @("snapshot", "-Root", $targets, "-Code", $fx.code)
 Check "4 snapshot" ($sn.code -eq 0) $sn.out

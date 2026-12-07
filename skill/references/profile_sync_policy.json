@@ -6,6 +6,8 @@
   "allowed_paths": [
     "*/user.json",
     "*/targets/*.md",
+    "*/targets/*/profile.md",
+    "*/targets/*/state.md",
     "*/training/assessment.json",
     "*/training/training.json",
     "*/training/training-plan.md",
@@ -26,6 +28,7 @@
     "*/targets/_index.md",
     "*/targets/_template.md",
     "*/self/self.md",
+    "*/self/trend.md",
     "*/events.jsonl"
   ],
   "excluded_path_patterns": [

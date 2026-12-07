@@ -17,11 +17,14 @@ load_when: 给个性化建议、复盘、指定对象、继续训练或跨会话
   - `training\skills.json`：8 维能力地图缓存（派生，可重建；随仓库同步）；
   - `training\commitment_events.jsonl`：承诺事件（追加写，随 Git 同步）；当前承诺由事件派生，不直接改 JSON；
   - `training\learning.json` / `training\field.json`：旧版兼容数据（入门 43 章精读 / 8 周行为线），不再作为独立路线呈现；新用户不生成；
-  - `targets\<a_1>.md` + `targets\_state\<a_1>.md`：具体对象的女生特征、聊天/互动时间线、阶段、边界与下一步；
-  - `self\self.md`：用户自己的卡点。
+  - `targets\<代号>\profile.md` + `targets\<代号>\state.md`：具体对象的女生特征、聊天/互动时间线、阶段、边界与下一步；
+  - 旧版 `targets\<a_1>.md` + `targets\_state\<a_1>.md` 继续兼容读取，新档不再生成；
+  - `self\self.md`：用户自己的卡点；
+  - `self\trend.md`：个人动态趋势（每次复盘、评估或重建状态后自动刷新）；
+  - `conversations\YYYY-MM-DD.md`：用户与 Richard 的会话记录、关键决定与未结动作；用户说「别记」就不写。
 - 未设置当前用户时，只读兼容旧的 `<根>\training\` 与 `<根>\targets\`；设置用户后默认读写 `<根>\<user_id>\`。显式 `-Root/-TrainingRoot` 仍优先，用于旧档、迁移和测试。
 - 启用 Git 同步后，**独立私有仓库是权威版本，仓库检出是工作副本**（本地唯一副本就是仓库本身）。读取按 60 秒节流拉取，写入前再同步，成功写入后自动提交并推送。`PENDING SYNC` 表示只在本地，`CONFLICT` 表示必须先解决冲突，均不能声称已云端保存。
-- 同步范围：`user.json`、`targets`（含 `_state` / `_index`）、`training`（含 `training-weeks` 周包、`learning`、`reviews`、`state`、`assessment`、`skills.json`、`commitment_events`）、`self`、`events`；不同步 `logs` / `snapshots` / `tmp` / `lock`、本机配置与凭据。新设备用 `Richard.ps1 sync restore -Repo <私有仓库> -UserId Richard` 恢复，再运行 `sync rebuild-derived` 重建可派生状态。
+- 同步范围：`user.json`、`targets`（每个对象的 `profile.md` / `state.md` / `_index`；旧 `_state` 兼容）、`training`（含 `training-weeks` 周包、`learning`、`reviews`、`state`、`assessment`、`skills.json`、`commitment_events`）、`self`（含 `trend.md`）、`events`；不同步 `logs` / `snapshots` / `tmp` / `lock`、本机配置与凭据。新设备用 `Richard.ps1 sync restore -Repo <私有仓库> -UserId Richard` 恢复，再运行 `sync rebuild-derived` 重建可派生状态。
 - 硬规则：目标对象档案记“她和这段关系”，训练档案记“用户的动作与学习”，自档记“用户卡点”，不得混写。`a_1` 与 `a_2` 隔离，不同用户的同名对象也隔离；信息键不得被当作新的建档代号。
 - 失败条件：没读档案却声称记得；把 a_1 的事实用于 a_2；把 a 用户的信息用于 b；用一次回复推断长期兴趣；无证据自动升级关系阶段；写入失败仍说已保存。
 
@@ -67,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 ### 命名与目录
 
 - 先确定用户代号 `a`。当前用户可用 `profile use-user -UserId a` 设置；这只是本机档案选择，不是登录或身份认证。
-- 女生编号在用户内递增：`a_1`、`a_2`；文件分别是 `targets\a_1.md`、`targets\a_2.md`，frontmatter 保存 `user_id: a`。
+- 女生编号在用户内递增：`a_1`、`a_2`；新布局是 `targets\a_1\profile.md`、`targets\a_2\profile.md`，frontmatter 保存 `user_id: a`；旧版 `targets\a_1.md` 继续兼容读取。
 - 信息键格式是 `<用户>_<女生序号>_<信息类别>`：`a_1_女生特征`、`a_1_聊天记录`、`a_1_互动记录`。读取用 `read -Code a_1_女生特征`；更新特征用 `update -Code a_1_女生特征 -Value ...`；聊天/互动用 `-Note` 追加，不能覆盖时间线。
 - 关系阶段、兴趣、下一步仍更新对象键 `a_1`，不要通过 `a_1_女生特征` 修改。旧的中文代号继续支持；旧 `a_1` 档案没有 `user_id` 时，不强制重写，但不得跨用户引用。
 - 只记必要且脱敏的信息；不要把真名、电话、微信、邮箱、住址或私密照片放进信息键和档案。
@@ -122,3 +125,47 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 - 用户贴聊天记录只问“怎么回”：先给短判/改稿；不要先长篇汇报档案。
 - 但改稿必须遵守已知边界、阶段与历史，不重新提出已被拒绝的邀约，不把 a_1 的话题搬到 a_2。
 - 用户问“为什么/怎么学/帮我复盘”：再展开教学，并在结束时更新训练与对象记录。
+
+## 七、称呼与会话记录
+
+### 称呼
+
+- 第一次会话先问一次「怎么称呼你」，写入 `user.json` 的 `display_alias`；`user_id` 仍是稳定代号，不把名字当目录名。
+- 用户不答或说“随便”时，保留代号，不反复追问。
+- 记录里用 `display_alias`；对话里 Richard 人格仍可叫「兄弟」，不把称呼写死。
+
+### 会话记录
+
+- 路径：`<根>\<user_id>\conversations\YYYY-MM-DD.md`；当前仓库根是 `D:\Richard-flow\Richard`，即 `D:\Richard-flow\Richard\Richard\conversations\`。
+- 每次会话追加；顶部维护四项：日期与称呼、本日主题、关键决定、未结动作。
+- 正文按轮次追加：
+
+```markdown
+- 15:40 用户：…
+- 15:41 Richard：…
+```
+
+- **记录模式**：默认 `desensitized`；当前用户已在 `user.json` 设为 `record_mode: raw`（2026-12-07 明确授权不脱敏）。`raw` 模式下姓名、联系方式、原话直接照录，不再替换成代号。
+- `raw` 模式仍不记录：密码 / 验证码 / 身份证 / 银行卡等凭证、第三方私密照片、违法内容。
+- 用户说「别记 / 不要记录」→ 本轮不写；写入失败就直说没保存，不声称已记录。
+- **归档提示**：每轮有意义对话结束，在回答末尾输出一行 `归档：已写入 <路径>`；没写就输出 `归档：未写入，回「归档」我就记`。用户回「归档 / 不归档」按回复执行。
+- **开机回报**：读完最近 2 天记录后，明确说 `会话记录：已读 <日期>` 或 `会话记录：无记录`；只读关键决定与未结动作，不全文回放。
+- 失败条件：没问称呼就自称记得；声称记录了但文件不存在；没提示归档状态；开机没回报读没读到；把会话记录当成对方档案或训练复盘。
+
+## 八、女生跟进与个人趋势
+
+### 女生跟进提醒
+
+- 每次开机、或用户问「我有哪些女生 / 跟进一下」时，列出活跃对象（最多 5 个）：`展示名 | 阶段 | 上次互动 | 下一步 | 距今天数`。
+- 列完只问一句：**「这几个要不要更新？有新女生要建档吗？」** 不逐条追问，不在每轮回答里重复催。
+- 超过 7 天没互动的对象标「停滞」，只提醒一次；超过 30 天标「待归档」，问是否归档，不自动删。
+- 用户说「新建 / 建档」→ 按 `profile.ps1 create -UserId <user> -Label "<标签>"` 建新号；用户没说名字先用标签占位，不编真名。
+- 用户说「更新 X」→ 先 `profile.ps1 read -Code X`，再按 `-Info 女生特征/聊天记录` 或 `-Stage/-Interest/-Next` 更新，不覆盖时间线。
+
+### 个人动态趋势
+
+- 文件：`<根>\<user_id>\self\trend.md`。
+- 自动刷新：每次 `self review`、`self assessment`、`self rebuild-state` 后由脚本重写；也可手动 `self_profile.ps1 trend`。
+- 内容：当前级别、主根因、下一步、近 30 条复盘（日期/场景/自评/根因/纠正）、8 维能力（等级/证据数/下次复习）。
+- 开机读最近一行趋势并说一句：`趋势：级别 X，主根因 Y，下一步 Z`；没有就写「暂无趋势记录」，不编。
+- 趋势只用于调整训练强度，不替代安全判断；STOP、拒绝、醉酒、未成年仍优先。

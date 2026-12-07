@@ -17,6 +17,9 @@ load_when: 会话开始 / 用户提到已有对象 / 接着上次聊
 
 ## 一、第 0 步（会话开始，先于一切路由）
 
+0. **先给能力全景图**：新会话第一条用 Richard 第一人称，按 `protocols/user-guide.md` 第零节输出五大块，不计入下面的 ≤150 字摘要；用户已带具体问题时，地图后立即接该问题的短判。
+0.5 **称呼与会话记录**：第一次会话先问「怎么称呼你」，写入 `user.json` 的 `display_alias`；读最近 2 天 `conversations\YYYY-MM-DD.md` 的关键决定与未结动作，压成 ≤60 字并入摘要，并明确回报 `会话记录：已读 <日期>` 或 `会话记录：无记录`。没有记录就说没有；用户说「别记」就不写。
+0.6 **女生跟进与个人趋势**：有对象时列最多 5 个 `展示名 | 阶段 | 上次互动 | 下一步 | 距今天数`，只问一句「这几个要不要更新？有新女生要建档吗？」；读 `self\trend.md` 最近一行，报「趋势：级别 X，主根因 Y，下一步 Z」，没有就说暂无。`targets` 新布局为 `<代号>\profile.md` + `<代号>\state.md`，旧 `targets\<代号>.md` + `_state\` 继续兼容。
 1. 用户提到「之前那个 / 上次说的对象 / 我们聊过」，或明显在续上一段关系：先跑
 
    ```powershell
@@ -53,6 +56,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\profile.ps1 log -Typ
 - `-Note` 写判决或动作，`-Result` 写等待中的观察点或已发生的结果。
 - 只记必要且脱敏的信息：不写电话、微信、邮箱、真名、隐私原文。
 - 用户说「别记」就不记。
+- 当前 `user.json` 为 `record_mode: raw` 时，按 `protocols/continuity.md` 第七节直接照录姓名、联系方式与原话；仍不写密码/验证码/证件/银行卡、第三方私密照片和违法内容。
+- 每轮有意义对话结束，在回答末尾输出一行：`归档：已写入 <路径>`；没写就输出 `归档：未写入，回「归档」我就记`。
 - 如果这一轮是训练任务（用户报告练习结果），再写一条训练复盘；没有记录就不要说“你有进步”。
 
   ```powershell
@@ -82,7 +87,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\profile.ps1 recall -
 
 ## 六、分层读取（先 state，后 profile）
 
-1. `_state/<代号>.md`（动态层，约 200 tokens）：阶段 / 兴趣 / 趋势 / 上次互动 / 下一步 / 最近 3 信号。
+1. `targets\<代号>\state.md`（动态层，约 200 tokens）：阶段 / 兴趣 / 趋势 / 上次互动 / 下一步 / 最近 3 信号；旧版 `_state\<代号>.md` 继续兼容。
 2. `<代号>.md` 只取 frontmatter 摘要（约 300 tokens），不读全文时间线。
 3. `events.jsonl` 最近 3 条（约 150 tokens）。
 4. `strategy` 仅用户要方案时读（约 400 tokens）。

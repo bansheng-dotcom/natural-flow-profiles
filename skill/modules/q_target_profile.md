@@ -29,13 +29,18 @@ source_layer: user_report
     user.json                        # Richard 的匿名用户元数据
     targets\
       _index.md                      # 显示 Richard_1_海城160 等完整展示键
-      Richard_1.md                   # 稳定对象 ID，文件不随标签改变
-      Richard_2.md
-      _state\Richard_1.md            # 可重建的动态摘要
-      _archive\                      # 归档，不删除，序号不复用
+      Richard_1\                     # 1 号女生的独立文件夹
+        profile.md                   # 稳定 ID 的整份档案，文件不随标签改变
+        state.md                     # 可重建的动态摘要
+        snapshots\                   # 本地快照（不同步）
+      Richard_2\
+        profile.md
+        state.md
+      _archive\                      # 归档整个女生文件夹，不删除，序号不复用
     training\                        # 评估、训练进度、复盘、周包
     self\self.md                     # Richard 自己的卡点
-  targets\                           # 旧版无用户目录，继续兼容读取
+    self\trend.md                    # Richard 的个人动态趋势
+  targets\                           # 旧版无用户目录 / 旧扁平文件，继续兼容读取
 ```
 
 展示键格式：`<用户名>_<序号>_<自定义标签>`；稳定 ID 是 `<用户名>_<序号>`。
@@ -48,7 +53,7 @@ source_layer: user_report
 | `Richard_1 -Info 聊天记录` | 聊天事实与互动时间线 | `update -Info 聊天记录 -Note ...` 追加 |
 | `a_1_女生特征` | 旧版“对象_信息类别”兼容写法 | 等价于 `a_1 -Info 女生特征`，不是新的通用命名规则 |
 
-标签可自由修改，允许 `/` 等展示字符，但不参与文件路径；`\ : * ? " < > |` 不允许。改标签不改变 `Richard_1.md`，也不丢聊天、复盘和 Git 历史。序号由系统分配，归档后也不复用。关系阶段、兴趣、下一步不能通过信息类别键修改。
+标签可自由修改，允许 `/` 等展示字符，但不参与文件路径；`\ : * ? " < > |` 不允许。改标签不改变 `Richard_1\profile.md`，也不丢聊天、复盘和 Git 历史。序号由系统分配，归档后也不复用。关系阶段、兴趣、下一步不能通过信息类别键修改。
 
 ## 档案结构（frontmatter + 正文）
 
@@ -154,7 +159,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" state -Code "小A"
 powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" state
 
-# 快照：写 _state\snapshots\YYYY-MM-DD-<代号>.json
+# 快照：写 targets\<代号>\snapshots\YYYY-MM-DD-<代号>.json
 powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" snapshot -Code "小A"
 
 # 统一门面（推荐，等价于上面）
@@ -164,7 +169,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 
 ## 动态层 `state.md`
 
-- 位置：`targets\_state\<代号>.md`，由 `create/update/state` 自动刷新，不手工编辑。
+- 位置：`targets\<代号>\state.md`，由 `create/update/state` 自动刷新，不手工编辑；旧版 `targets\_state\<代号>.md` 继续兼容。
 - 内容：`stage / interest / trend / last_contact / next_action / updated` + 当前状态一句话 + 最近 3 条时间线 + 下一步。
 - `boot` 先读 state（约 200 tokens），再读 profile frontmatter（约 300），再读最近 3 事件（约 150）；不整档重读。
 - state 与 profile 冲突时，以 **profile frontmatter** 为准，并立刻重跑 `state` 修正。
@@ -181,7 +186,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 1. 分析 a_1 时不得引用 a_2 的任何信息；a、b 两个用户的档案也不得混用；
 2. 用户提「她」且当前会话有 ≥2 个活跃对象 → 先问一句「你说的是 a_1 还是 a_2」，不猜；
 3. `_index.md` 每次 `create/update/list/archive` 后同步，不允许只有分档没有总览；
-4. 同一对象只保留一份档案；改名用 `aliases`，不新建重复档；`a_1_女生特征` 等信息键永远指向 `a_1.md`；
+4. 同一对象只保留一份档案；改名用 `aliases`，不新建重复档；`a_1_女生特征` 等信息键永远指向 `a_1\profile.md`；
 5. 用户前缀与当前用户不一致时停止并报告，不自动改判归属。
 
 ## v1 旧档迁移
@@ -212,7 +217,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 
 - 仍然先过 `boundary_gate`：明确拒绝、醉酒、胁迫、未成年、骚扰，一律按硬底线处理，不因建档而继续推进。
 - 不把档案内容用于威胁、纠缠、报复、曝光；用户要求这些时拒绝。
-- 档案不存私密照片、性细节、身份证号、住址门牌。
+- `record_mode=raw` 时按用户授权直接记录姓名、联系方式、原话；仍不记密码 / 验证码 / 身份证 / 银行卡、第三方私密照片和违法内容。私密照片只记路径或描述，不复制图片。
 
 ## 使用者自档（他，不是她）
 
@@ -222,7 +227,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 - **脚本**：`scripts/self_profile.ps1 add|list|read`。
 - **什么时候记**：用户说「没敢发/没敢约/没转场/临阵撤了/又怂了」，或描述了类似行为；用户说「别记」就不记。
 - **每条记**：日期；卡点（开场不敢开/聊热不敢约/约出不敢转场/临门退缩/其他）；当时的原话；后来怎么处理；结果。
-- **只记他的行为与原话**，不记她的隐私细节、真名、联系方式。
+- **只记他的行为与原话**；`record_mode=raw` 时按用户授权记录姓名、联系方式，仍不记证件 / 银行卡 / 密码和私密照片。
 - **重复模式**：同一卡点 ≥3 条，下一次相关回答先点模式，再给动作。
 
 ### 训练复盘（另存，不混进自档）

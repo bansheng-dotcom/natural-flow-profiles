@@ -236,7 +236,7 @@ intents:
 
   # === Richard 人格扮演模式 ===
   - id: Richard_persona
-    label: Richard 本人第一人称
+    label: Richard 本人第一人称（默认）
     module: modules/n_Richard_persona.md
     triggers: [/Richard, 用Richard的方式, Richard本人, 让Richard回答, 我是Richard, 以Richard第一人称]
     priority: 13

@@ -263,16 +263,18 @@ function New-ProfileText([string]$c) {
 function Get-NextTargetCode {
     if (-not $UserId) { Fail "auto target numbering needs -UserId, e.g. -UserId Richard" }
     $max = 0
+    $codes = @()
     if (Test-Path -LiteralPath $Root) {
-        foreach ($f in @(Get-ChildItem -LiteralPath $Root -File -Filter *.md -ErrorAction SilentlyContinue)) {
-            if ($f.BaseName -match ('^' + [regex]::Escape($UserId) + '_(\d{1,3})$')) { $max = [Math]::Max($max, [int]$Matches[1]) }
-        }
+        $codes += @(Get-ChildItem -LiteralPath $Root -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notin @("_state", "_archive", "snapshots") } | ForEach-Object { $_.Name })
+        $codes += @(Get-ChildItem -LiteralPath $Root -File -Filter *.md -ErrorAction SilentlyContinue | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | ForEach-Object { $_.BaseName })
     }
     $archiveRoot = Join-Path $Root "_archive"
     if (Test-Path -LiteralPath $archiveRoot) {
-        foreach ($f in @(Get-ChildItem -LiteralPath $archiveRoot -File -Filter *.md -ErrorAction SilentlyContinue)) {
-            if ($f.BaseName -match ('^' + [regex]::Escape($UserId) + '_(\d{1,3})$')) { $max = [Math]::Max($max, [int]$Matches[1]) }
-        }
+        $codes += @(Get-ChildItem -LiteralPath $archiveRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
+        $codes += @(Get-ChildItem -LiteralPath $archiveRoot -File -Filter *.md -ErrorAction SilentlyContinue | ForEach-Object { $_.BaseName })
+    }
+    foreach ($code in $codes) {
+        if ($code -match ('^' + [regex]::Escape($UserId) + '_(\d{1,3})$')) { $max = [Math]::Max($max, [int]$Matches[1]) }
     }
     return ($UserId + "_" + ($max + 1))
 }
@@ -371,7 +373,7 @@ function Compute-Trend([string[]]$body) {
 
 function Sync-Index {
     EnsureRoot
-    $profileFiles = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
+    $profileFiles = @(Get-ProfileFiles)
     $nl = "`n"
     $lines = @()
     $lines += "# 目标对象总览"
@@ -381,6 +383,7 @@ function Sync-Index {
     foreach ($f in $profileFiles) {
         $rp = Read-Profile $f.FullName
         $c = Get-Field $rp.fm "code"
+        if (-not $c) { $c = if ($f.Name -eq "profile.md") { Split-Path $f.DirectoryName -Leaf } else { $f.BaseName } }
         $c = Get-TargetDisplay $c $rp
         $st = Get-Field $rp.fm "stage"
         $it = Get-Field $rp.fm "interest"
@@ -467,7 +470,35 @@ function Append-Event([string]$t, [string]$c, [string]$n, [string]$r) {
     [System.IO.File]::AppendAllText($EventPath, $line, (New-Object System.Text.UTF8Encoding($false)))
 }
 
-function Get-StatePath([string]$c) { return (Join-Path $StateDir ($c + ".md")) }
+function Get-TargetDir([string]$c) { return (Join-Path $Root $c) }
+function Get-ProfilePath([string]$c) {
+    $newPath = Join-Path (Get-TargetDir $c) "profile.md"
+    $legacyPath = Join-Path $Root ($c + ".md")
+    if (Test-Path -LiteralPath $newPath) { return $newPath }
+    if (Test-Path -LiteralPath $legacyPath) { return $legacyPath }
+    return $newPath
+}
+function Get-StatePath([string]$c) {
+    $newPath = Join-Path (Get-TargetDir $c) "state.md"
+    $legacyPath = Join-Path $StateDir ($c + ".md")
+    if (Test-Path -LiteralPath $newPath) { return $newPath }
+    if (Test-Path -LiteralPath $legacyPath) { return $legacyPath }
+    return $newPath
+}
+function Get-ProfileFiles {
+    $items = @()
+    if (-not (Test-Path -LiteralPath $Root)) { return @() }
+    foreach ($d in @(Get-ChildItem -LiteralPath $Root -Directory -ErrorAction SilentlyContinue)) {
+        if ($d.Name -in @("_state", "_archive", "snapshots")) { continue }
+        $p = Join-Path $d.FullName "profile.md"
+        if (Test-Path -LiteralPath $p) { $items += (Get-Item -LiteralPath $p) }
+    }
+    foreach ($f in @(Get-ChildItem -LiteralPath $Root -File -Filter *.md -ErrorAction SilentlyContinue)) {
+        if ($f.Name -in @("_index.md", "_template.md")) { continue }
+        $items += $f
+    }
+    return @($items | Sort-Object LastWriteTime -Descending)
+}
 
 function Get-RecentTimeline([string[]]$body, [int]$n) {
     $lines = @()
@@ -478,7 +509,9 @@ function Get-RecentTimeline([string[]]$body, [int]$n) {
 }
 
 function Write-StateFile([string]$c, $rp) {
-    if (-not (Test-Path $StateDir)) { New-Item -ItemType Directory -Path $StateDir -Force | Out-Null }
+    $statePath = Get-StatePath $c
+    $stateDir = Split-Path $statePath -Parent
+    if (-not (Test-Path -LiteralPath $stateDir)) { New-Item -ItemType Directory -Path $stateDir -Force | Out-Null }
     $st = Get-Field $rp.fm "stage"
     $it = Get-Field $rp.fm "interest"
     $tr = Get-Field $rp.fm "interest_trend"
@@ -502,16 +535,17 @@ function Write-StateFile([string]$c, $rp) {
     if ($recent.Count -eq 0) { $out += "- 暂无" } else { foreach ($r in $recent) { $out += $r } }
     $out += "## 下一步"
     $out += ("- " + $na)
-    [System.IO.File]::WriteAllText((Get-StatePath $c), (($out -join $nl) + $nl), (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($statePath, (($out -join $nl) + $nl), (New-Object System.Text.UTF8Encoding($false)))
 }
 
 function Show-Boot {
     EnsureRoot
-    $bootFiles = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
+    $bootFiles = @(Get-ProfileFiles)
     $items = @()
     foreach ($f in $bootFiles) {
         $rp = Read-Profile $f.FullName
         $c = Get-Field $rp.fm "code"
+        if (-not $c) { $c = if ($f.Name -eq "profile.md") { Split-Path $f.DirectoryName -Leaf } else { $f.BaseName } }
         $owner = Get-Field $rp.fm "user_id"
         $displayCode = Get-TargetDisplay $c $rp
         $st = Get-Field $rp.fm "stage"
@@ -769,6 +803,9 @@ switch ($Action) {
             identity_source = "user_chosen_code"
             memory_mode = $(if ($existingUser -and $existingUser.memory_mode) { $existingUser.memory_mode } else { "explicit_only" })
             auto_extract = $(if ($existingUser) { $existingUser.auto_extract } else { $false })
+            record_mode = $(if ($existingUser -and $existingUser.record_mode) { [string]$existingUser.record_mode } else { "desensitized" })
+            desensitize = $(if ($existingUser -and $null -ne $existingUser.desensitize) { [bool]$existingUser.desensitize } else { $true })
+            archive_prompt = $(if ($existingUser -and $null -ne $existingUser.archive_prompt) { [bool]$existingUser.archive_prompt } else { $true })
             updated = (NowStamp)
         }
         [System.IO.File]::WriteAllText($userFile, ($userObj | ConvertTo-Json -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
@@ -782,7 +819,9 @@ switch ($Action) {
         if ($Aliases) { foreach ($a in @($Aliases -split ",")) { AssertPrivate $a.Trim() "Aliases" } }
         EnsureRoot
         if (-not (Test-Path $TemplatePath)) { Write-Template }
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
+        $dir = Split-Path $path -Parent
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
         if ((Test-Path $path) -and -not $Force) { Fail ("target exists: " + $path + " (use -Force to overwrite)") }
         $text = New-ProfileText $c
         [System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
@@ -793,7 +832,7 @@ switch ($Action) {
     }
     "read" {
         $c = SafeCode $Code
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $rp = Read-Profile $path
         if ($InfoCategory) {
@@ -808,15 +847,17 @@ switch ($Action) {
         EnsureRoot
         $n = Sync-Index
         Write-Output ("targets=" + $n + " root=" + $Root)
-        $listFiles = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
+        $listFiles = @(Get-ProfileFiles)
         foreach ($f in $listFiles) {
             $rp = Read-Profile $f.FullName
-            Write-Output ("  " + (Get-TargetDisplay $f.BaseName $rp) + " | file=" + $f.BaseName)
+            $c = Get-Field $rp.fm "code"
+            if (-not $c) { $c = if ($f.Name -eq "profile.md") { Split-Path $f.DirectoryName -Leaf } else { $f.BaseName } }
+            Write-Output ("  " + (Get-TargetDisplay $c $rp) + " | file=" + $f.FullName)
         }
     }
     "timeline" {
         $c = SafeCode $Code
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $rp = Read-Profile $path
         $in = $false
@@ -828,7 +869,7 @@ switch ($Action) {
     }
     "trend" {
         $c = SafeCode $Code
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $rp = Read-Profile $path
         Write-Output ("trend=" + (Compute-Trend $rp.body))
@@ -837,7 +878,7 @@ switch ($Action) {
         if (-not $Mention -or $Mention.Trim() -eq "") { Fail "missing -Mention" }
         if ($Mention -match '^.+_\d{1,3}_.+$') {
             $c = SafeCode $Code
-            $path = Join-Path $Root ($c + ".md")
+            $path = Get-ProfilePath $c
             if (-not (Test-Path $path)) { Write-Output "NONE"; exit 0 }
             $rp = Read-Profile $path
             $owner = Get-Field $rp.fm "user_id"
@@ -848,36 +889,47 @@ switch ($Action) {
         }
         EnsureRoot
         $hits = @()
-        foreach ($f in @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") })) {
+        foreach ($f in @(Get-ProfileFiles)) {
             $rp = Read-Profile $f.FullName
             $c = Get-Field $rp.fm "code"
+            if (-not $c) { $c = if ($f.Name -eq "profile.md") { Split-Path $f.DirectoryName -Leaf } else { $f.BaseName } }
             $al = @(Get-Field $rp.fm "aliases")
-            if ($c -eq $Mention.Trim() -or $al -contains $Mention.Trim()) { $hits += $f.BaseName }
+            if ($c -eq $Mention.Trim() -or $al -contains $Mention.Trim()) { if ($hits -notcontains $c) { $hits += $c } }
         }
         $mentionText = $Mention.Trim()
-        foreach ($f in @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") })) {
+        foreach ($f in @(Get-ProfileFiles)) {
             $rpCandidate = Read-Profile $f.FullName
+            $c = Get-Field $rpCandidate.fm "code"
+            if (-not $c) { $c = if ($f.Name -eq "profile.md") { Split-Path $f.DirectoryName -Leaf } else { $f.BaseName } }
             $label = Get-Field $rpCandidate.fm "display_label"
             $aliasList = @(Get-Field $rpCandidate.fm "aliases")
             if ($label -eq $mentionText -or ($aliasList -contains $mentionText)) {
-                if ($hits -notcontains $f.BaseName) { $hits += $f.BaseName }
+                if ($hits -notcontains $c) { $hits += $c }
             }
         }
         if ($hits.Count -eq 0) { Write-Output "NONE"; exit 0 }
         if ($hits.Count -gt 1) { Write-Output ("MULTI " + ($hits -join ",")); exit 0 }
-        $path = Join-Path $Root ($hits[0] + ".md")
+        $path = Get-ProfilePath $hits[0]
         $rp = Read-Profile $path
         Write-Output ("OK " + (Get-TargetDisplay $hits[0] $rp) + " " + $path)
         Write-Output $rp.text
     }
     "archive" {
         $c = SafeCode $Code
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $adir = Join-Path $Root "_archive"
         if (-not (Test-Path $adir)) { New-Item -ItemType Directory -Path $adir -Force | Out-Null }
-        $dest = Join-Path $adir ($c + ".md")
-        Move-Item -Path $path -Destination $dest -Force
+        $targetDir = Get-TargetDir $c
+        if ((Split-Path $path -Parent) -eq $targetDir) {
+            $dest = Join-Path $adir $c
+            if (Test-Path $dest) { $dest = Join-Path $adir ($c + "-" + (Get-Date -Format 'yyyyMMdd-HHmmss')) }
+            Move-Item -Path $targetDir -Destination $dest -Force
+        } else {
+            $dest = Join-Path $adir ($c + ".md")
+            if (Test-Path $dest) { $dest = Join-Path $adir ($c + "-" + (Get-Date -Format 'yyyyMMdd-HHmmss') + ".md") }
+            Move-Item -Path $path -Destination $dest -Force
+        }
         Sync-Index | Out-Null
         Write-Output ("OK archived " + $dest)
     }
@@ -885,7 +937,7 @@ switch ($Action) {
         $c = SafeCode $Code
         if (-not $Label) { $TargetLabel = "" }
         AssertStage $Stage
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $rp = Read-Profile $path
         $fm = @($rp.fm)
@@ -963,15 +1015,16 @@ switch ($Action) {
         EnsureRoot
         if ($Code) {
             $c = SafeCode $Code
-            $path = Join-Path $Root ($c + ".md")
+            $path = Get-ProfilePath $c
             if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
             Write-StateFile $c (Read-Profile $path)
             Write-Output ("OK state " + (Get-StatePath $c))
         } else {
             $n = 0
-            foreach ($f in @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") })) {
+            foreach ($f in @(Get-ProfileFiles)) {
                 $rp = Read-Profile $f.FullName
                 $c = Get-Field $rp.fm "code"
+                if (-not $c) { $c = if ($f.Name -eq "profile.md") { Split-Path $f.DirectoryName -Leaf } else { $f.BaseName } }
                 if ($c) { Write-StateFile $c $rp; $n++ }
             }
             Write-Output ("OK state all=" + $n)
@@ -979,11 +1032,11 @@ switch ($Action) {
     }
     "snapshot" {
         $c = SafeCode $Code
-        $path = Join-Path $Root ($c + ".md")
+        $path = Get-ProfilePath $c
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $sp = Get-StatePath $c
         if (-not (Test-Path $sp)) { Write-StateFile $c (Read-Profile $path) }
-        $snapDir = Join-Path $StateDir "snapshots"
+        $snapDir = if ((Split-Path $sp -Parent) -eq (Get-TargetDir $c)) { Join-Path (Get-TargetDir $c) "snapshots" } else { Join-Path $StateDir "snapshots" }
         if (-not (Test-Path $snapDir)) { New-Item -ItemType Directory -Path $snapDir -Force | Out-Null }
         $out = Join-Path $snapDir ((Today) + "-" + $c + ".json")
         $obj = [ordered]@{ code = $c; date = (Today); state = (Read-Utf8 $sp) }

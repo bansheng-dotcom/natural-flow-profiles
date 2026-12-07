@@ -173,14 +173,14 @@
                     },
                     {
                         "module_id":  "Richard-persona",
-                        "title":  "Richard 人格蒸馏",
+                        "title":  "Richard 人格蒸馏（默认）",
                         "triggers":  [
                                          "Richard",
                                          "人格",
                                          "第一人称"
                                      ],
                         "priority":  30,
-                        "load_when":  "用户要求以 Richard 第一人称回答",
+                        "load_when":  "默认加载；用户要求切回教练时停用",
                         "source_layer":  "book",
                         "path":  "modules/n_Richard_persona.md"
                     },

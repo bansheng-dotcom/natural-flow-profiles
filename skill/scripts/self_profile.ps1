@@ -1,6 +1,6 @@
 ﻿param(
     [Parameter(Position = 0)]
-    [ValidateSet("add", "list", "read", "pattern", "review", "review-list", "status", "assessment", "rebuild-state", "skillmap", "commitment")]
+    [ValidateSet("add", "list", "read", "pattern", "review", "review-list", "status", "assessment", "rebuild-state", "skillmap", "commitment", "trend")]
     [string]$Action = "list",
     [Parameter(Position = 1)]
     [string]$CommitAction = "",
@@ -332,6 +332,59 @@ function Write-SkillCache($skillState) {
     [System.IO.File]::WriteAllText($SkillsFile, ($skillState | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
 }
 
+function Write-PersonalTrend($reviews, $assessment, $skillState) {
+    EnsureRoot
+    if ($null -eq $reviews) { $reviews = @(Read-Reviews) }
+    if ($null -eq $assessment -and (Test-Path $AssessmentFile)) {
+        try { $assessment = [System.IO.File]::ReadAllText($AssessmentFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { $assessment = $null }
+    }
+    if ($null -eq $skillState) { $skillState = Get-SkillState $reviews $assessment }
+    $state = $null
+    if (Test-Path $StateFile) {
+        try { $state = [System.IO.File]::ReadAllText($StateFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { $state = $null }
+    }
+    $path = Join-Path $Root "trend.md"
+    $lines = @()
+    $lines += ("# " + $(if ($UserId) { $UserId } else { "用户" }) + " 个人动态趋势")
+    $lines += ""
+    $lines += ("- 更新时间：" + (NowStamp))
+    if ($assessment) {
+        $lines += ("- 当前级别：" + $assessment.level)
+        $lines += ("- 主根因：" + $assessment.bottleneck)
+        $lines += ("- 下一步：" + $assessment.next)
+    }
+    if ($state) {
+        $lines += ("- 复盘条数：" + $state.review_count)
+        $lines += ("- 均分趋势：" + $state.trend + "（近5次 " + $state.avg_last5 + " / 前5次 " + $state.avg_prev5 + "）")
+    }
+    $lines += ""
+    $lines += "## 最近复盘"
+    $lines += ""
+    $lines += "| 日期 | 级别 | 场景 | 自评 | 根因 | 纠正 | 下一步 |"
+    $lines += "|---|---|---|---|---|---|---|"
+    $take = @($reviews | Select-Object -Last 30)
+    if ($take.Count -eq 0) { $lines += "| - | - | 暂无复盘 | - | - | - | - |" }
+    foreach ($r in $take) {
+        $cells = @(
+            [string]$r.ts, [string]$r.level, [string]$r.scene, ([string]$r.score + "/5"),
+            [string]$r.root_cause, [string]$r.correction, [string]$r.next
+        ) | ForEach-Object { ($_ -replace '\|', '/') }
+        $lines += ("| " + ($cells -join " | ") + " |")
+    }
+    $lines += ""
+    $lines += "## 8 维能力"
+    $lines += ""
+    $lines += "| 维度 | 等级 | 证据数 | 下次复习 |"
+    $lines += "|---|---|---|---|"
+    foreach ($k in $skillKeys) {
+        $s = $skillState.skills.$k
+        $name = $skillNames[$k]
+        if ($s -and $s.known) { $lines += ("| " + $name + " | " + $s.level + "/5 | " + $s.evidence_count + " | " + $s.next_review + " |") }
+        else { $lines += ("| " + $name + " | 未评估 | 0 | - |") }
+    }
+    [System.IO.File]::WriteAllText($path, (($lines -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+}
+
 function Get-SkillDue($skillState) {
     $today = Get-TodayText
     $due = @()
@@ -645,7 +698,8 @@ switch ($Action) {
         AssertPrivate $TargetNext "TargetNext"
         if ($TargetCode) {
             $targetScript = Join-Path $PSScriptRoot "profile.ps1"
-            $targetPath = Join-Path $TargetsRoot ($TargetCode + ".md")
+            $targetPath = Join-Path (Join-Path $TargetsRoot $TargetCode) "profile.md"
+            if (-not (Test-Path $targetPath)) { $targetPath = Join-Path $TargetsRoot ($TargetCode + ".md") }
             if ($TargetInfo -and $TargetInfo -ne "聊天记录" -and $TargetInfo -ne "互动记录" -and $TargetInfo -ne "女生特征") {
                 Fail ("unsupported target info for review: " + $TargetInfo + "; use 聊天记录/互动记录 or target code a_1")
             }
@@ -717,6 +771,7 @@ switch ($Action) {
             }
         }
         Write-Output ("OK review " + $ReviewFile + " count=" + $st.review_count + " trend=" + $st.trend + " skill=" + $(if ($reviewSkill) { $reviewSkill } else { "none" }))
+        Write-PersonalTrend @(Read-Reviews) $null $null | Out-Null
     }
     "review-list" {
         $reviews = @(Read-Reviews)
@@ -889,6 +944,7 @@ switch ($Action) {
         Write-Output ("OK assessment level=" + $Level + " file=" + $AssessmentFile)
         $freshSkillState = Get-SkillState $reviews $obj
         Write-SkillCache $freshSkillState
+        Write-PersonalTrend $reviews $obj $freshSkillState | Out-Null
         Write-Output (Render-SkillMap $freshSkillState)
     }
     "rebuild-state" {
@@ -901,6 +957,7 @@ switch ($Action) {
             $last = $reviews[-1]
             $null = Update-TrainingState $last
         }
+        Write-PersonalTrend $reviews $null $null | Out-Null
         Write-Output ("OK rebuild-state reviews=" + $reviews.Count + " file=" + $StateFile + " skills=" + $skillKeys.Count)
     }
     "skillmap" {
@@ -913,6 +970,16 @@ switch ($Action) {
         Write-SkillCache $skillState
         if ($Json) { Write-Output ($skillState | ConvertTo-Json -Depth 6 -Compress) }
         else { Write-Output (Render-SkillMap $skillState) }
+    }
+    "trend" {
+        $reviews = @(Read-Reviews)
+        $assessment = $null
+        if (Test-Path $AssessmentFile) {
+            try { $assessment = [System.IO.File]::ReadAllText($AssessmentFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { $assessment = $null }
+        }
+        $skillState = Get-SkillState $reviews $assessment
+        Write-PersonalTrend $reviews $assessment $skillState
+        Write-Output ("OK trend " + (Join-Path $Root "trend.md"))
     }
     "commitment" {
         $sub = $CommitAction
