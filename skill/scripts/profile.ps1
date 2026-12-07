@@ -70,7 +70,10 @@ if (-not $UserId -and -not $PSBoundParameters.ContainsKey('Root')) {
     }
 }
 $userRoot = ""
-if ($UserId) { $userRoot = Join-Path $naturalRoot "users\$UserId" }
+if ($UserId) {
+    $userRoot = Join-Path $naturalRoot $UserId
+    if (-not (Test-Path -LiteralPath $userRoot)) { $userRoot = Join-Path $naturalRoot ("users\" + $UserId) }
+}
 if (-not $Root -or $Root.Trim() -eq "") {
     if ($UserId) { $Root = Join-Path $userRoot "targets" }
     else { $Root = Join-Path $naturalRoot "targets" }

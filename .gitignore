@@ -1,11 +1,9 @@
 current-user.json
 sync-state.json
 sync-config.json
-**/_state/
-**/_index.md
-**/_template.md
 **/snapshots/
 **/logs/
-**/training/weeks/
 *.tmp
 *.lock
+.obsidian/workspace*.json
+.obsidian/cache

@@ -29,8 +29,12 @@ if (-not $UserId -and -not $PSBoundParameters.ContainsKey('TrainingRoot')) {
 }
 if ($UserId -and $UserId -notmatch '^[A-Za-z0-9_-]{1,32}$') { Write-Output "FAIL invalid -UserId"; exit 1 }
 if (-not $TrainingRoot -or $TrainingRoot.Trim() -eq "") {
-    if ($UserId) { $TrainingRoot = Join-Path $env:USERPROFILE ".natural-flow\users\$UserId\training" }
-    else { $TrainingRoot = Join-Path $env:USERPROFILE ".natural-flow\training" }
+    if ($UserId) {
+        $userBase = Join-Path $flowRoot $UserId
+        if (-not (Test-Path -LiteralPath $userBase)) { $userBase = Join-Path $flowRoot ("users\" + $UserId) }
+        $TrainingRoot = Join-Path $userBase "training"
+    }
+    else { $TrainingRoot = Join-Path $flowRoot "training" }
 }
 if (-not $CurriculumPath -or $CurriculumPath.Trim() -eq "") {
     $CurriculumPath = Join-Path $PSScriptRoot "..\references\training_curriculum.json"

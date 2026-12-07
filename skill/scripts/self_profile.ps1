@@ -105,7 +105,8 @@ if ($TargetCode -and $TargetCode -match '^(.+)_(\d{1,3})(?:_(.*))?$') {
     }
 }
 if ($UserId -and $useDefaultRoots) {
-    $userRoot = Join-Path $flowRoot "users\$UserId"
+    $userRoot = Join-Path $flowRoot $UserId
+    if (-not (Test-Path -LiteralPath $userRoot)) { $userRoot = Join-Path $flowRoot ("users\" + $UserId) }
     $Root = Join-Path $userRoot "self"
     $TrainingRoot = Join-Path $userRoot "training"
 }

@@ -251,12 +251,8 @@ sync-config.json
 .sync/
 */.sync/
 **/sync-device-state.json
-**/_state/
-**/_index.md
-**/_template.md
 **/snapshots/
 **/logs/
-**/training/weeks/
 *.tmp
 *.lock
 "@
@@ -267,7 +263,7 @@ sync-config.json
 *.json text eol=lf
 "@
     Write-Text (Join-Path $ProfilesRoot ".gitattributes") $attributes
-    $readme = "# Natural Flow Profiles`n`nPrivate, de-identified user training and target records. Do not commit real names, contact details, credentials, media attachments, or raw chat exports.`n"
+    $readme = "# Natural Flow Profiles`n`nPrivate repository for the Richard skill and training records.`n"
     if (-not (Test-Path -LiteralPath (Join-Path $ProfilesRoot "README.md"))) { Write-Text (Join-Path $ProfilesRoot "README.md") $readme }
     if ($remote) {
         Assert-SafeRemote $remote
