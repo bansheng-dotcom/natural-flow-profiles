@@ -1,6 +1,6 @@
 # 自然流·48 周主线
 
-> 生成时间：2026-12-07 15:10
+> 生成时间：2026-12-07 15:15
 > 一条主线，四个模块：原理（读）+ 行为（练）+ 心法（稳）+ 复盘（改）。
 > 每周同时做四块，不存在只读不练或只练不读。
 > 每天：1 个 drill + 1 个 5 分钟心法动作；每周至少 1 段录音或 3 行事实记录。
@@ -34,42 +34,42 @@
 - 第 10 周（入门）网聊与邀约；focus：她我我们/具体邀约；章节：ch19、ch20、ch21、ch22、ch23、ch24、ch25、ch26；材料：skill/training/01-入门/第10周-网聊与邀约/
 - 第 11 周（入门）约会结构与转场；focus：30分钟约会/转场前确认；章节：ch39、ch40；材料：skill/training/01-入门/第11周-约会结构与转场/
 - 第 12 周（入门）特殊场景、边界与长期整合；focus：毕业复盘/下一个4周专项；章节：ch04、ch05、ch34、ch35、ch59；材料：skill/training/01-入门/第12周-特殊场景与长期整合/
-- 第 13 周（进阶）私密空间与同意；focus：私密空间节奏/同意确认；章节：ch43；材料：skill/training/02-进阶/第13周-私密空间与同意/
-- 第 14 周（进阶）特殊类型女生（上）；focus：假兴趣/保守/A9/高冷；章节：ch44-01、ch44-02、ch44-03、ch44-04、ch44-05；材料：skill/training/02-进阶/第14周-特殊类型女生上/
-- 第 15 周（进阶）特殊类型女生（下）；focus：放鸽子/少妇/rapper/超模；章节：ch44-06、ch44-07、ch44-08、ch44-09；材料：skill/training/02-进阶/第15周-特殊类型女生下/
-- 第 16 周（进阶）ASD 与赋予资格；focus：最后抵抗/资格合理化；章节：ch45、ch46；材料：skill/training/02-进阶/第16周-ASD与赋予资格/
-- 第 17 周（进阶）外卖理念；focus：低成本高效率收尾；章节：ch47；材料：skill/training/02-进阶/第17周-外卖理念/
-- 第 18 周（进阶）外卖完整流程；focus：邀约到执行；章节：ch48；材料：skill/training/02-进阶/第18周-外卖完整流程/
-- 第 19 周（进阶）外卖四大变体；focus：零成本/跨省/邻居/夜店；章节：ch49-01、ch49-02、ch49-03、ch49-04、ch49-05；材料：skill/training/02-进阶/第19周-外卖四大变体/
-- 第 20 周（进阶）外卖特殊问题；focus：翻车与极端案例；章节：ch50；材料：skill/training/02-进阶/第20周-外卖特殊问题/
-- 第 21 周（进阶）框架与废测；focus：现实感定义权/通过废测；章节：ch51、ch52；材料：skill/training/02-进阶/第21周-框架与废测/
-- 第 22 周（进阶）框架博弈；focus：打断/重构/去魅/资格；章节：ch53、ch54；材料：skill/training/02-进阶/第22周-框架博弈/
-- 第 23 周（进阶）框架长期修炼；focus：稳定框架/猫线理论；章节：ch55、ch56；材料：skill/training/02-进阶/第23周-框架长期修炼/
-- 第 24 周（进阶）红绿灯与长期关系；focus：筛选地图/长期框架；章节：ch57、ch58；材料：skill/training/02-进阶/第24周-红绿灯与长期关系/
-- 第 25 周（高手）案例拆解：假兴趣女+网红；focus：一致性/支配路径；章节：ch60；材料：skill/training/03-高手/第25周-假兴趣女与网红支配/
-- 第 26 周（高手）案例拆解：阴阳双案+高冷破冰；focus：阳属性/阴属性/对视博弈；章节：ch61；材料：skill/training/03-高手/第26周-阴阳双案与高冷破冰/
-- 第 27 周（高手）案例拆解：保守女+闺蜜；focus：保守女/双人game；章节：ch62；材料：skill/training/03-高手/第27周-保守女与闺蜜双人game/
-- 第 28 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch63；材料：skill/training/03-高手/第28周-月入4000与有钱人困境/
-- 第 29 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch64；材料：skill/training/03-高手/第29周-全流程案例集与路径选择/
-- 第 30 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch65；材料：skill/training/03-高手/第30周-反面教材与失败焊接/
-- 第 31 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch66；材料：skill/training/03-高手/第31周-学员蜕变与可行性论证/
-- 第 32 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch67；材料：skill/training/03-高手/第32周-术语系统与统一口径/
-- 第 33 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch68；材料：skill/training/03-高手/第33周-FAQ六十问与高频卡点/
-- 第 34 周（高手）心态与蜕变；focus：训练心态/行动公式；章节：ch69；材料：skill/training/03-高手/第34周-学习路径与训练心态/
-- 第 35 周（高手）全书整合；focus：体系整合；章节：ch70；材料：skill/training/03-高手/第35周-全书整合与终章/
-- 第 36 周（高手）专项弱点与 48 卡；focus：按弱点抽卡/案例对照；章节：48 cards、50 cases；材料：skill/training/03-高手/第36周-专项弱点与48卡/
-- 第 37 周（大神）高频实战：开场量；focus：100+ 开场/周；章节：ch27、ch28、ch30；材料：skill/training/04-大神/第37周-高频实战开场量/
-- 第 38 周（大神）高频实战：截停与对话；focus：截停/信息交换；章节：ch31、ch32；材料：skill/training/04-大神/第38周-高频实战截停与对话/
-- 第 39 周（大神）高频实战：邀约；focus：具体时间地点；章节：ch23、ch26；材料：skill/training/04-大神/第39周-高频实战邀约/
-- 第 40 周（大神）高频实战：约会结构；focus：约会弧线；章节：ch38、ch39；材料：skill/training/04-大神/第40周-高频实战约会结构/
-- 第 41 周（大神）高频实战：转场与收尾；focus：同意版推进；章节：ch41、ch42；材料：skill/training/04-大神/第41周-高频实战转场与收尾/
-- 第 42 周（大神）高频实战：长期关系；focus：长期框架/冲突修复；章节：ch56、ch58；材料：skill/training/04-大神/第42周-高频实战长期关系/
-- 第 43 周（大神）生活形态与展示面；focus：真实生活形态；章节：ch14、ch15、ch16、ch17；材料：skill/training/04-大神/第43周-生活形态与展示面/
-- 第 44 周（大神）社交圈与资源；focus：渠道/圈子；章节：ch17、ch25；材料：skill/training/04-大神/第44周-社交圈与资源/
-- 第 45 周（大神）个人品牌与教学输出；focus：输出/带人；章节：ch31、ch70；材料：skill/training/04-大神/第45周-个人品牌与教学输出/
-- 第 46 周（大神）案例复盘与输出；focus：写自己的案例；章节：ch60、ch61、ch62；材料：skill/training/04-大神/第46周-案例复盘与输出/
-- 第 47 周（大神）教学带人；focus：带新手 4 周；章节：ch69、ch70；材料：skill/training/04-大神/第47周-教学带人/
-- 第 48 周（大神）毕业考核与下一阶段；focus：毕业复盘/长期计划；章节：all；材料：skill/training/04-大神/第48周-毕业考核与下一阶段/
+- 第 13 周（进阶）私密空间与同意；focus：私密空间节奏/同意确认；章节：ch43；材料：skill/training/02-进阶/第13周-私密空间与同意/；周包：training-weeks/week-13-主线.md
+- 第 14 周（进阶）特殊类型女生（上）；focus：假兴趣/保守/A9/高冷；章节：ch44-01、ch44-02、ch44-03、ch44-04、ch44-05；材料：skill/training/02-进阶/第14周-特殊类型女生上/；周包：training-weeks/week-14-主线.md
+- 第 15 周（进阶）特殊类型女生（下）；focus：放鸽子/少妇/rapper/超模；章节：ch44-06、ch44-07、ch44-08、ch44-09；材料：skill/training/02-进阶/第15周-特殊类型女生下/；周包：training-weeks/week-15-主线.md
+- 第 16 周（进阶）ASD 与赋予资格；focus：最后抵抗/资格合理化；章节：ch45、ch46；材料：skill/training/02-进阶/第16周-ASD与赋予资格/；周包：training-weeks/week-16-主线.md
+- 第 17 周（进阶）外卖理念；focus：低成本高效率收尾；章节：ch47；材料：skill/training/02-进阶/第17周-外卖理念/；周包：training-weeks/week-17-主线.md
+- 第 18 周（进阶）外卖完整流程；focus：邀约到执行；章节：ch48；材料：skill/training/02-进阶/第18周-外卖完整流程/；周包：training-weeks/week-18-主线.md
+- 第 19 周（进阶）外卖四大变体；focus：零成本/跨省/邻居/夜店；章节：ch49-01、ch49-02、ch49-03、ch49-04、ch49-05；材料：skill/training/02-进阶/第19周-外卖四大变体/；周包：training-weeks/week-19-主线.md
+- 第 20 周（进阶）外卖特殊问题；focus：翻车与极端案例；章节：ch50；材料：skill/training/02-进阶/第20周-外卖特殊问题/；周包：training-weeks/week-20-主线.md
+- 第 21 周（进阶）框架与废测；focus：现实感定义权/通过废测；章节：ch51、ch52；材料：skill/training/02-进阶/第21周-框架与废测/；周包：training-weeks/week-21-主线.md
+- 第 22 周（进阶）框架博弈；focus：打断/重构/去魅/资格；章节：ch53、ch54；材料：skill/training/02-进阶/第22周-框架博弈/；周包：training-weeks/week-22-主线.md
+- 第 23 周（进阶）框架长期修炼；focus：稳定框架/猫线理论；章节：ch55、ch56；材料：skill/training/02-进阶/第23周-框架长期修炼/；周包：training-weeks/week-23-主线.md
+- 第 24 周（进阶）红绿灯与长期关系；focus：筛选地图/长期框架；章节：ch57、ch58；材料：skill/training/02-进阶/第24周-红绿灯与长期关系/；周包：training-weeks/week-24-主线.md
+- 第 25 周（高手）案例拆解：假兴趣女+网红；focus：一致性/支配路径；章节：ch60；材料：skill/training/03-高手/第25周-假兴趣女与网红支配/；周包：training-weeks/week-25-主线.md
+- 第 26 周（高手）案例拆解：阴阳双案+高冷破冰；focus：阳属性/阴属性/对视博弈；章节：ch61；材料：skill/training/03-高手/第26周-阴阳双案与高冷破冰/；周包：training-weeks/week-26-主线.md
+- 第 27 周（高手）案例拆解：保守女+闺蜜；focus：保守女/双人game；章节：ch62；材料：skill/training/03-高手/第27周-保守女与闺蜜双人game/；周包：training-weeks/week-27-主线.md
+- 第 28 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch63；材料：skill/training/03-高手/第28周-月入4000与有钱人困境/；周包：training-weeks/week-28-主线.md
+- 第 29 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch64；材料：skill/training/03-高手/第29周-全流程案例集与路径选择/；周包：training-weeks/week-29-主线.md
+- 第 30 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch65；材料：skill/training/03-高手/第30周-反面教材与失败焊接/；周包：training-weeks/week-30-主线.md
+- 第 31 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch66；材料：skill/training/03-高手/第31周-学员蜕变与可行性论证/；周包：training-weeks/week-31-主线.md
+- 第 32 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch67；材料：skill/training/03-高手/第32周-术语系统与统一口径/；周包：training-weeks/week-32-主线.md
+- 第 33 周（高手）案例拆解：更多标杆；focus：案例复盘；章节：ch68；材料：skill/training/03-高手/第33周-FAQ六十问与高频卡点/；周包：training-weeks/week-33-主线.md
+- 第 34 周（高手）心态与蜕变；focus：训练心态/行动公式；章节：ch69；材料：skill/training/03-高手/第34周-学习路径与训练心态/；周包：training-weeks/week-34-主线.md
+- 第 35 周（高手）全书整合；focus：体系整合；章节：ch70；材料：skill/training/03-高手/第35周-全书整合与终章/；周包：training-weeks/week-35-主线.md
+- 第 36 周（高手）专项弱点与 48 卡；focus：按弱点抽卡/案例对照；章节：48 cards、50 cases；材料：skill/training/03-高手/第36周-专项弱点与48卡/；周包：training-weeks/week-36-主线.md
+- 第 37 周（大神）高频实战：开场量；focus：100+ 开场/周；章节：ch27、ch28、ch30；材料：skill/training/04-大神/第37周-高频实战开场量/；周包：training-weeks/week-37-主线.md
+- 第 38 周（大神）高频实战：截停与对话；focus：截停/信息交换；章节：ch31、ch32；材料：skill/training/04-大神/第38周-高频实战截停与对话/；周包：training-weeks/week-38-主线.md
+- 第 39 周（大神）高频实战：邀约；focus：具体时间地点；章节：ch23、ch26；材料：skill/training/04-大神/第39周-高频实战邀约/；周包：training-weeks/week-39-主线.md
+- 第 40 周（大神）高频实战：约会结构；focus：约会弧线；章节：ch38、ch39；材料：skill/training/04-大神/第40周-高频实战约会结构/；周包：training-weeks/week-40-主线.md
+- 第 41 周（大神）高频实战：转场与收尾；focus：同意版推进；章节：ch41、ch42；材料：skill/training/04-大神/第41周-高频实战转场与收尾/；周包：training-weeks/week-41-主线.md
+- 第 42 周（大神）高频实战：长期关系；focus：长期框架/冲突修复；章节：ch56、ch58；材料：skill/training/04-大神/第42周-高频实战长期关系/；周包：training-weeks/week-42-主线.md
+- 第 43 周（大神）生活形态与展示面；focus：真实生活形态；章节：ch14、ch15、ch16、ch17；材料：skill/training/04-大神/第43周-生活形态与展示面/；周包：training-weeks/week-43-主线.md
+- 第 44 周（大神）社交圈与资源；focus：渠道/圈子；章节：ch17、ch25；材料：skill/training/04-大神/第44周-社交圈与资源/；周包：training-weeks/week-44-主线.md
+- 第 45 周（大神）个人品牌与教学输出；focus：输出/带人；章节：ch31、ch70；材料：skill/training/04-大神/第45周-个人品牌与教学输出/；周包：training-weeks/week-45-主线.md
+- 第 46 周（大神）案例复盘与输出；focus：写自己的案例；章节：ch60、ch61、ch62；材料：skill/training/04-大神/第46周-案例复盘与输出/；周包：training-weeks/week-46-主线.md
+- 第 47 周（大神）教学带人；focus：带新手 4 周；章节：ch69、ch70；材料：skill/training/04-大神/第47周-教学带人/；周包：training-weeks/week-47-主线.md
+- 第 48 周（大神）毕业考核与下一阶段；focus：毕业复盘/长期计划；章节：all；材料：skill/training/04-大神/第48周-毕业考核与下一阶段/；周包：training-weeks/week-48-主线.md
 
 ### 第 1 周 · 脱敏：被注意的恐惧
 
