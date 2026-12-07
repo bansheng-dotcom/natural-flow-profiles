@@ -1,6 +1,6 @@
 {
     "schema":  "unified-training-v1",
-    "track":  "自然流·入门阶段主线（原理 + 行为 + 心法 + 复盘）",
+    "track":  "48周路线（入门 1–12 / 进阶 13–24 / 高手 25–36 / 大神 37–48）",
     "user_id":  "Richard",
     "weeks":  {
                   "1":  {
@@ -683,7 +683,2253 @@
                                                            "updated":  ""
                                                        }
                                          }
+                         },
+                  "13":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch43":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w13-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w13-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w13-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w13-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w13-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "14":  {
+                             "status":  "todo",
+                             "reading":  {
+
+                                         },
+                             "drills":  {
+                                            "w14-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w14-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w14-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M01":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "15":  {
+                             "status":  "todo",
+                             "reading":  {
+
+                                         },
+                             "drills":  {
+                                            "w15-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w15-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w15-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M01":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "16":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch45":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch46":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w16-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w16-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w16-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M01":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "17":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch47":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w17-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w17-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w17-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w17-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w17-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w17-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w17-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "18":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch48":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w18-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w18-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w18-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w18-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w18-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w18-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w18-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "19":  {
+                             "status":  "todo",
+                             "reading":  {
+
+                                         },
+                             "drills":  {
+                                            "w19-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w19-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w19-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w19-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w19-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w19-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w19-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "20":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch50":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w20-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w20-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w20-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w20-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w20-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w20-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w20-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "21":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch51":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch52":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w21-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w21-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w21-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w21-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w21-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w21-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w21-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "22":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch53":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch54":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w22-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w22-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w22-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w22-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M01":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "23":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch55":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch56":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w23-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w23-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w23-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w23-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w23-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w23-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w23-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M01":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "24":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch57":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch58":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w24-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w24-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w24-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w24-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w24-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w24-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w24-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "25":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch60":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w25-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w25-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w25-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w25-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w25-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w25-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w25-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M07":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M11":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "26":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch61":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w26-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w26-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w26-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w26-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w26-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w26-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w26-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M11":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "27":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch62":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w27-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w27-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w27-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w27-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w27-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w27-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w27-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M27":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M28":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M29":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "28":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch63":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w28-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w28-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w28-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w28-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w28-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w28-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w28-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M04":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M01":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M05":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "29":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch64":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w29-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w29-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w29-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w29-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w29-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w29-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w29-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "30":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch65":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w30-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w30-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w30-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w30-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w30-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w30-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w30-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "31":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch66":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w31-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w31-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w31-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w31-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w31-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w31-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w31-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "32":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch67":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w32-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w32-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w32-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w32-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w32-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w32-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w32-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "33":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch68":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w33-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w33-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w33-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w33-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w33-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w33-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w33-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M07":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M11":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "34":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch69":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w34-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w34-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w34-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w34-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w34-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w34-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w34-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "35":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch70":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w35-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w35-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w35-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w35-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w35-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w35-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w35-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "36":  {
+                             "status":  "todo",
+                             "reading":  {
+
+                                         },
+                             "drills":  {
+                                            "w36-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w36-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w36-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w36-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w36-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w36-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w36-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M36":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "37":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch27":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch28":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch30":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w37-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w37-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w37-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w37-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w37-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w37-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w37-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M07":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M11":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "38":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch31":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch32":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w38-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w38-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w38-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w38-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w38-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w38-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w38-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M07":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M11":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "39":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch23":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch26":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w39-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w39-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w39-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w39-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w39-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w39-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w39-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M07":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M11":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "40":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch38":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch39":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w40-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w40-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w40-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w40-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w40-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w40-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w40-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "41":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch41":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch42":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w41-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w41-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w41-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w41-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w41-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w41-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w41-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "42":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch56":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch58":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w42-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w42-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w42-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w42-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w42-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w42-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w42-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+                                             "D-M03":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       },
+                                             "D-M02":  {
+                                                           "count":  0,
+                                                           "target":  7,
+                                                           "note":  "",
+                                                           "updated":  ""
+                                                       }
+                                         }
+                         },
+                  "43":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch14":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch15":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch16":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch17":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w43-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w43-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w43-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w43-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w43-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w43-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w43-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "44":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch17":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch25":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w44-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w44-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w44-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w44-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w44-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w44-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w44-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "45":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch31":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch70":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w45-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w45-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w45-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w45-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w45-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w45-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w45-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "46":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch60":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch61":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch62":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w46-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w46-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w46-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w46-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w46-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w46-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w46-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "47":  {
+                             "status":  "todo",
+                             "reading":  {
+                                             "ch69":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                             "ch70":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                         },
+                             "drills":  {
+                                            "w47-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w47-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w47-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w47-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w47-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w47-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w47-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
+                         },
+                  "48":  {
+                             "status":  "todo",
+                             "reading":  {
+
+                                         },
+                             "drills":  {
+                                            "w48-a":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w48-b":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w48-c":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w48-d":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w48-e":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w48-f":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      },
+                                            "w48-g":  {
+                                                          "status":  "todo",
+                                                          "summary":  "",
+                                                          "updated":  ""
+                                                      }
+                                        },
+                             "mindset":  {
+
+                                         }
                          }
               },
-    "updated":  "2026-12-07 15:15"
+    "updated":  "2026-12-07 15:19"
 }
