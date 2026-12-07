@@ -309,6 +309,39 @@ function Build-Plan($curriculum, $drillMap) {
     $readme += "- 高手期（25–36 周）：专项弱点 + 生活形态 + 长期关系 + 教学输出；100+ 组/周或按需实战。"
     $readme += "- 说明：入门阶段是起步系统，不是终点；高手需要数百到上千次真实互动。"
     $readme += ""
+    $masteryPath = Join-Path $PSScriptRoot "..\references\mastery_path.json"
+    if (Test-Path $masteryPath) {
+        $mastery = $null
+        try { $mastery = Read-Utf8 $masteryPath | ConvertFrom-Json } catch { $mastery = $null }
+        if ($mastery -and $mastery.weekly_outline) {
+            $readme += "## 48 周周次总览"
+            $readme += ""
+            $libRoot = Join-Path (Split-Path $PSScriptRoot -Parent) "training"
+            foreach ($o in @($mastery.weekly_outline)) {
+                $wn = [int]$o.week
+                $phaseNo = [int]$o.phase
+                $phaseName = ""
+                foreach ($p in @($mastery.phases)) { if ([int]$p.phase -eq $phaseNo) { $phaseName = [string]$p.name } }
+                $phaseDirName = ""
+                $weekDirName = ""
+                if (Test-Path $libRoot) {
+                    foreach ($pd in @(Get-ChildItem $libRoot -Directory -ErrorAction SilentlyContinue)) {
+                        if ($pd.Name -match ('^0?' + $phaseNo + '-')) {
+                            $phaseDirName = $pd.Name
+                            foreach ($wd in @(Get-ChildItem $pd.FullName -Directory -ErrorAction SilentlyContinue)) {
+                                if ($wd.Name -match ('^第0?' + $wn + '周-')) { $weekDirName = $wd.Name }
+                            }
+                        }
+                    }
+                }
+                $line = "- 第 " + $wn + " 周（" + $phaseName + "）" + [string]$o.theme + "；focus：" + [string]$o.focus
+                if ($o.chapters) { $line += "；章节：" + (@($o.chapters) -join "、") }
+                if ($weekDirName) { $line += "；材料：skill/training/" + $phaseDirName + "/" + $weekDirName + "/" }
+                $readme += $line
+            }
+            $readme += ""
+        }
+    }
     foreach ($w in $curriculum.weeks) {
         $wn = [int]$w.week
         $file = ("week-{0:D2}-主线.md" -f $wn)
