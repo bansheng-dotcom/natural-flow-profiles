@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 自然流·全体系 (Natural Flow · Complete System)
 
 以 **Richard「自然流」搭讪为主线**，融合 9 套情感体系的完整恋爱/两性操作系统。
