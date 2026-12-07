@@ -207,7 +207,7 @@ function Build-Plan($curriculum, $drillMap) {
     $readme += "# 搭讪实战·8 周行为强化"
     $readme += ""
     $readme += ("> 生成时间：" + (NowStamp))
-    $readme += "> 与 12 周精读线并行：每天 1 个 drill，做满 7 天；每周 1–2 章对应阅读。"
+    $readme += "> 与 48 周精读主线并行：每天 1 个 drill，做满 7 天；每周 1–2 章对应阅读。"
     $readme += "> 每天只做一个 drill，按 A→B→C；完成轻了再升级，不贪多。"
     $readme += "> 每周至少 1 段录音（录自己，不偷录对方）；没有录音就写 3 行事实记录。"
     $readme += "> 第 8 周是同意版收尾：任何拒绝、犹豫后收回、要离开、醉酒或意识不清，立即停止。"

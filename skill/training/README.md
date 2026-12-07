@@ -63,7 +63,7 @@ training/
 
 ## 48 周规划
 
-完整路线见 [48 周高手训练规划](../../.trae/documents/Richard-48-week-mastery-plan.md) 和 `references/mastery_path.json`。
+完整路线见 `references/mastery_path.json`。
 
 当前已生成：
 

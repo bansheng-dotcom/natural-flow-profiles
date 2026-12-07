@@ -2,7 +2,7 @@
   "schema": "field-curriculum-v1",
   "track": "搭讪实战·8周行为强化",
   "source": "user-provided 8-week task plan, rewritten with consent boundaries",
-  "note": "行为剂量线，与 12 周精读线并行；每天只做一个 drill，按 A→B→C，做满 7 天。第 8 周为同意版收尾，任何拒绝立即停止。",
+  "note": "行为剂量线，与 48 周精读主线并行；每天只做一个 drill，按 A→B→C，做满 7 天。第 8 周为同意版收尾，任何拒绝立即停止。",
   "default_daily_sets": 5,
   "weeks": [
     {

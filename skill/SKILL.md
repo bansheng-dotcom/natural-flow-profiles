@@ -69,7 +69,7 @@ description: |
 
 **个性化指导前先读连续档案**：用户说“接着上次 / 帮我复盘 / Richard_1_海城160 / 继续训练”，先按 `protocols/continuity.md` 读取 assessment、learning、reviews、state 和指定对象；多对象或用户归属不清先问，不串档。层级为任意用户名 → 稳定对象 `<用户名>_<序号>` → 自定义标签与信息类别；标签可改，不把标签当新对象。没有记录就直说，不假装记得。
 
-完整入口：`/新手`（12 周 43 主章完整精读 + 实战）、`/训练`（规划 + 复盘记录 + 进度）、`/复盘`（六层拆因并可关联 a_1）、`/档案`（目标对象）、`/自档`（你自己的卡点）。完整用法见 `protocols/user-guide.md`；新人引导话术见该文件第七节。
+完整入口：`/新手`（48 周 4 阶段完整精读 + 实战）、`/训练`（规划 + 复盘记录 + 进度）、`/复盘`（六层拆因并可关联 a_1）、`/档案`（目标对象）、`/自档`（你自己的卡点）。完整用法见 `protocols/user-guide.md`；新人引导话术见该文件第七节。
 
 ## 新人入口（不知道术语也能用）
 
@@ -83,7 +83,7 @@ description: |
 | 见面没话说 | 「见面不知道聊什么」 | 三个话题 + 一个转场或收尾动作 |
 | 不知道有没有戏 | 「她是不是对我没意思」 | 绿/黄/红/黑 + 加注/维持/降级/收手 |
 | 被拒绝或冷淡 | 「她拒绝我了 / 突然冷淡了」 | 判收手还是降级 + 一句收束动作 |
-| 想系统练 | 「我是新手，从零开始」 | 12 周完整原章精读 + 实战、复盘和持续跟进 |
+| 想系统练 | 「我是新手，从零开始」 | 48 周完整原章精读 + 实战、复盘和持续跟进 |
 
 你不需要知道「废物测试」「ASD」「强行为线索」这些词；用大白话描述你遇到的事，就能触发。
 
@@ -274,7 +274,7 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 - **内置训练库**：`training/01-入门/第01周-脱敏/` 已生成 7 天完整包；新用户可直接按天读和练，不用先建计划。
 - **周包统一 SOP**：每周内容按 `protocols/week-packet-sop.md` 生成——核心理论（带 ch 出处）→ 判断信号（绿/黄/红）→ 推进条件 → 话术/话题树 → 训练 → 复盘；每天 ≥1.5 万字，缺一项不发布。
 - **48 周路线**：入门 1–12、进阶 13–24、高手 25–36、大神 37–48，覆盖全 70 章和外部资料；见 `references/mastery_path.json`。
-- **12 周主线**：前 8 周嵌入 8 周实战阶梯，后 4 周整合进阶；阅读与 drill 按周对齐。
+- **48 周主线**：入门 1–12、进阶 13–24、高手 25–36、大神 37–48；前 8 周嵌入 8 周实战阶梯，阅读与 drill 按周对齐。
 - **每个 drill 带目的五件套**：训练什么 / 为什么现在练 / 成功信号 / 失败信号 / 迁移到哪。
 - **心法训练**见 `protocols/mindset.md`：信念核对、行动前校准、证据记录、不反应、身份证据账。
 - **心法必须互动带练**：按 `protocols/mindset-coaching.md` 的七步走——诊断 → 教 3 个点 → 引导练习 → 现场应用 → 复盘 → 作业；一次只问一个问题，等用户回答，不直接把讲义念完。
@@ -293,7 +293,7 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 
 ### 训练规划：完整原章必修 + 短摘录辅助
 
-- 新手默认 `train plan` 生成 **12 周、43 个主章**的主线：每周同时包含原理（ch01–ch42 + ch59）、行为（38 个 drill）、心法、复盘；不是三条可选线。
+- 新手默认 `train plan` 生成 **48 周路线的入门阶段、43 个主章**的主线：每周同时包含原理（ch01–ch42 + ch59）、行为（38 个 drill）、心法、复盘；不是三条可选线。
 - 每周主线包在 `training-weeks\week-XX-主线.md`；要完整原章时仍按 `learn plan` / `protocols/training.md` 输出，不拿摘要冒充原文。
 - 每章读完后，用户用自己的话留下“一个概念 + 自己的例子 + 一个可练动作”或疑问，才用 `train read -Status read` 标记；`learn read` 保留为兼容。不得替用户声称已读完。
 - 每周计划仍含：目标 → 必读章节 → 完整原文位置 → 实战任务 → 输出/完成标准 → 复盘字段。短引只能叫「摘录」，≤80 字，不能替代应读原章。
@@ -425,11 +425,11 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 | `/判决` | 先给结论：加注 / 维持 / 降级 / 收手，再给动作 | **有触发器**（`verdict` → `protocols/verdict.md`） |
 | `/技能` | 查看 8 维能力地图、到期复习与当前重点 | 可执行 `scripts/self_profile.ps1 skillmap` |
 | `/承诺` | 查看 / 关闭承诺，追踪上次动作是否兑现 | 可执行 `scripts/self_profile.ps1 commitment` |
-| `/主线` | 12 周主线：原理 + 行为 + 心法 + 复盘，一条进度 | 可执行 `scripts/training.ps1 plan/status/read/drill/done` |
+| `/主线` | 48 周主线：原理 + 行为 + 心法 + 复盘，一条进度 | 可执行 `scripts/training.ps1 plan/status/read/drill/done` |
 | `/开机` | 读取档案摘要 + 最近事件 + 关键词检索 + 训练进度 | **有触发器**（`session_boot`）+ `scripts/Richard.ps1 boot/log/recall` |
 | `/状态` | 刷新某对象的动态层 `state.md`、写快照，或查看训练状态 | 可执行 `scripts/Richard.ps1 state/snapshot` + `scripts/self_profile.ps1 status` |
 | `/自档` | 记录/查看使用者自己的卡点（他），或写一条训练复盘 | 可执行脚本 `scripts/self_profile.ps1 add/review/review-list/status` |
-| `/新手` | 12 周 43 主章完整原章精读 + 实战、复述、复盘与持续跟进 | **有触发器**（`quick_newbie` → `protocols/training.md` + `references/learning_curriculum.json`） |
+| `/新手` | 48 周 4 阶段完整原章精读 + 实战、复述、复盘与持续跟进 | **有触发器**（`quick_newbie` → `protocols/training.md` + `references/learning_curriculum.json`） |
 | `/训练` | 训练规划 + 复盘记录 + 进度状态（原文对照） | **有触发器**（`training` → `protocols/training.md`）+ `scripts/self_profile.ps1 review/review-list/status` |
 | `/Richard` | 切换 Richard 人格模式：以 Richard 本人第一人称回答 | **有触发器**（`Richard_persona` → `n_Richard_persona`） |
 | `/默认` | 从 Richard 第一人称切回默认教练模式 | **无触发器**，仅文档别名；靠模型按自然语言切回 |

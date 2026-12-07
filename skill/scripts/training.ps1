@@ -287,7 +287,7 @@ function Build-Plan($curriculum, $drillMap) {
     New-Item -ItemType Directory -Path $WeekDir -Force | Out-Null
     $progress = Get-Progress $curriculum
     $readme = @()
-    $readme += "# 自然流·12 周主线"
+    $readme += "# 自然流·48 周主线"
     $readme += ""
     $readme += ("> 生成时间：" + (NowStamp))
     $readme += "> 一条主线，四个模块：原理（读）+ 行为（练）+ 心法（稳）+ 复盘（改）。"
@@ -302,12 +302,12 @@ function Build-Plan($curriculum, $drillMap) {
     $readme += "4. 心法：Richard.ps1 train done -DrillId D-MXX 每天一次，累计 7 次。"
     $readme += "5. 复盘：Richard.ps1 self review ...，并写一条承诺。"
     $readme += ""
-    $readme += "## 12 周之后：成为高手的路线"
+    $readme += "## 48 周路线：从入门到高手"
     $readme += ""
     $readme += "- 基础期（1–12 周）：43 个新手主章 + 8 周行为阶梯 + 心法；70 组/周，约 840 组。"
     $readme += "- 进阶期（13–24 周）：ch43–ch58、ch60–ch70、聊天技巧 / 内核构建 / 内在显化 / 吸引力 / Mystery、48 张卡、50 个案例；80–100 组/周。"
     $readme += "- 高手期（25–36 周）：专项弱点 + 生活形态 + 长期关系 + 教学输出；100+ 组/周或按需实战。"
-    $readme += "- 说明：12 周是起步系统，不是终点；高手需要数百到上千次真实互动。"
+    $readme += "- 说明：入门阶段是起步系统，不是终点；高手需要数百到上千次真实互动。"
     $readme += ""
     foreach ($w in $curriculum.weeks) {
         $wn = [int]$w.week
@@ -439,7 +439,7 @@ function Build-Plan($curriculum, $drillMap) {
             if ($w.coverage.covered) { $packet += ("- 已覆盖：" + (@($w.coverage.covered) -join "；")) }
             if ($w.coverage.deferred) { $packet += ("- 暂不覆盖：" + (@($w.coverage.deferred) -join "；")) }
             if ($w.coverage.note) { $packet += ("- 说明：" + $w.coverage.note) }
-            $packet += "- 长期路线：12 周基础 → 13–24 周进阶 → 25–36 周高手；详见 training-plan.md"
+            $packet += "- 长期路线：48 周（入门 1–12 → 进阶 13–24 → 高手 25–36 → 大神 37–48）；详见 training-plan.md"
             $packet += ""
         }
         Write-Utf8 (Join-Path $WeekDir $file) (($packet -join "`n") + "`n")

@@ -158,12 +158,12 @@ function Build-Plan($curriculum) {
     New-Item -ItemType Directory -Path $WeekDir -Force | Out-Null
     $progress = Get-Progress $curriculum
     $readme = @()
-    $readme += "# 新手 12 周完整精读与实战计划"
+    $readme += "# 48 周路线 · 入门阶段完整精读与实战计划"
     $readme += ""
     $readme += "> 生成时间：" + (NowStamp)
     $readme += ("> 共 " + @($curriculum.chapters.PSObject.Properties).Count + " 个必修主章；大章包含全部小节。状态保存在 learning.json。")
     $readme += "> read 表示已读完并留下复述或疑问；mastered 表示能在教练陪练/真实行动中独立用出。"
-    $readme += "> 这不是保证 12 周成为高手；按每周 5–7 小时的原书建议安排，可按真实完成率减量。"
+    $readme += "> 这不是保证学完就成高手；按每周 5–7 小时的原书建议安排，可按真实完成率减量。"
     $readme += ""
     $readme += "## 怎么学"
     $readme += ""

@@ -53,8 +53,8 @@ foreach ($l in ($yamlText -split "`n")) {
     if ($l -match '^name:\s*(\S+)\s*$') { $yamlName = $Matches[1]; break }
 }
 
-if ($dirName -eq $skillName -and $skillName -eq $yamlName -and $skillName -ne "") {
-    Ok ("dir = SKILL.md = skill.yaml = " + $skillName)
+if ($skillName -eq $yamlName -and $skillName -ne "" -and ($dirName -eq $skillName -or $dirName -eq "skill")) {
+    Ok ("SKILL.md = skill.yaml = " + $skillName + " (dir=" + $dirName + ")")
 } else {
     Bad ("name mismatch: dir=" + $dirName + " skill.md=" + $skillName + " skill.yaml=" + $yamlName)
 }
@@ -1048,7 +1048,7 @@ if ($selfText.Contains("target_code") -and $selfText.Contains("TargetStage") -an
 $cliText = Read-Text (Join-Path $root "scripts\Richard.ps1")
 if ($cliText.Contains('"learn"') -and $cliText.Contains('"context"')) { Ok "CLI learn/context commands present" } else { Bad "CLI learn/context missing" }
 $skillNow = Read-Text $skillPath
-if ($skillNow.Contains("12 周、43 个主章") -and $skillNow.Contains("protocols/continuity.md") -and $skillNow.Contains("TargetCode a_1")) { Ok "SKILL full reading + continuity entry present" } else { Bad "SKILL curriculum/continuity entry missing" }
+if ($skillNow.Contains("48 周路线的入门阶段、43 个主章") -and $skillNow.Contains("protocols/continuity.md") -and $skillNow.Contains("TargetCode a_1")) { Ok "SKILL full reading + continuity entry present" } else { Bad "SKILL curriculum/continuity entry missing" }
 $learningTests = Read-Text (Join-Path $root "tests\learning.Tests.ps1")
 $profileTests = Read-Text (Join-Path $root "tests\self_profile.Tests.ps1")
 if ($learningTests.Contains("big-chapter-sections-included") -and $profileTests.Contains("other-target-isolated") -and $profileTests.Contains("target-timeline-updated")) { Ok "full-packet and target-isolation tests present" } else { Bad "curriculum/target regression tests missing" }
@@ -1254,7 +1254,7 @@ Head "40. one main line presentation"
 $skillMain = Read-Text (Join-Path $root "SKILL.md")
 if ($skillMain.Contains("一条线，四个模块") -and $skillMain.Contains("不是三条可选线") -and $skillMain.Contains("train plan") -and $skillMain.Contains("兼容别名")) { Ok "SKILL.md presents one main line" } else { Bad "SKILL.md still presents multiple lines" }
 $trainingDocNow = Read-Text (Join-Path $root "protocols\training.md")
-if ($trainingDocNow.Contains("12 周主线") -and $trainingDocNow.Contains("不是三条可选线") -and $trainingDocNow.Contains("train plan")) { Ok "training.md presents one main line" } else { Bad "training.md main line missing" }
+if ($trainingDocNow.Contains("48 周主线") -and $trainingDocNow.Contains("不是三条可选线") -and $trainingDocNow.Contains("train plan")) { Ok "training.md presents one main line" } else { Bad "training.md main line missing" }
 $RichardTextNow = Read-Text (Join-Path $root "scripts\Richard.ps1")
 if ($RichardTextNow.Contains('"train"') -and $RichardTextNow.Contains('"learn"') -and $RichardTextNow.Contains('"field"')) { Ok "CLI exposes train with legacy learn/field aliases" } else { Bad "CLI train/legacy aliases missing" }
 

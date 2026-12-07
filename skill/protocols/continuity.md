@@ -16,7 +16,7 @@ load_when: 给个性化建议、复盘、指定对象、继续训练或跨会话
   - `training\reviews.jsonl` + `training\state.json/.md`：历次训练复盘、根因、纠正、下一步；
   - `training\skills.json`：8 维能力地图缓存（派生，可删、可重建，不同步）；
   - `training\commitment_events.jsonl`：承诺事件（追加写，随 Git 同步）；当前承诺由事件派生，不直接改 JSON；
-  - `training\training.json` + `training\training-plan.md` + `training\training-weeks\`：12 周主线（原理 + 行为 + 心法 + 复盘）；
+  - `training\training.json` + `training\training-plan.md` + `training\training-weeks\`：48 周主线（原理 + 行为 + 心法 + 复盘）；
   - `training\learning.json` / `training\field.json`：旧版兼容数据，不再作为独立路线呈现；
   - `targets\<a_1>.md` + `targets\_state\<a_1>.md`：具体对象的女生特征、聊天/互动时间线、阶段、边界与下一步；
   - `self\self.md`：用户自己的卡点。
@@ -102,7 +102,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 
 ## 四、学习进度也要接续
 
-- 新手完整必修课是 `references/learning_curriculum.json` 的 43 个主章、12 周计划；不是只给 ch69 或一句摘录。
+- 新手完整必修课是 `references/learning_curriculum.json` 的 43 个主章（48 周路线入门阶段）；不是只给 ch69 或一句摘录。
 - `learn plan` 生成 `learning-plan.md` 和 `weeks\week-XX-完整原文.md`；大章包含入口及全部节文件。
 - `learn status` 返回当前周、已读/已掌握数量和下一章。下次带读从 `next_chapter` 开始，除非用户指定其他章。
 - `learn read -Chapter ch01 -Status reading` 记录在读；`read/mastered` 必须有用户自己的复述或问题。不能替用户谎称“已读完/已掌握”。
