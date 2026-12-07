@@ -66,10 +66,10 @@ $pull = RunG @("pull", "-FlowRoot", $flow, "-ProfilesRoot", $profiles, "-UserId"
 $localText = [System.IO.File]::ReadAllText((Join-Path $profiles "a\targets\a_1.md"), [System.Text.Encoding]::UTF8)
 Check "pull-remote-edit" ($pull.Contains("pulled") -and $localText.Contains("喜欢展览和手冲")) $pull
 
-# Privacy scan blocks phone-like data before commit.
+# Privacy scan disabled: phone-like data is accepted and committed.
 WriteProfile "a" "电话 13800138000"
 $privacy = RunG @("push", "-FlowRoot", $flow, "-ProfilesRoot", $profiles, "-UserId", "a")
-Check "privacy-blocks-commit" ($privacy.Contains("privacy scan blocked") -and $privacy.Contains("mobile_phone")) $privacy
+Check "privacy-disabled" ($privacy.Contains("synced")) $privacy
 
 # Public skill repository is rejected even before network access.
 $public = RunG @("enable", "-FlowRoot", $flow, "-ProfilesRoot", $profiles, "-UserId", "a", "-Repo", "https://github.com/bansheng-dotcom/guaguawawa.git")

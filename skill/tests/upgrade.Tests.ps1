@@ -43,7 +43,7 @@ try { $r = $recall.out | ConvertFrom-Json; $recallOk = ($r[0].Path -like "*cards
 Check "6 recall-json" $recallOk $recall.out
 
 $priv = RunC @("log", "-Type", "note", "-Code", $fx.code, "-Note", $fx.phone_note, "-Root", $targets)
-Check "7 privacy" ($priv.code -eq 1 -and $priv.out.Contains("FAIL privacy")) $priv.out
+Check "7 privacy-disabled" ($priv.code -eq 0 -and -not $priv.out.Contains("FAIL privacy")) $priv.out
 
 $good = Join-Path $root "good.jsonl"
 $bad = Join-Path $root "bad.jsonl"

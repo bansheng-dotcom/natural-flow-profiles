@@ -1074,7 +1074,7 @@ Head "30. private Git profile sync"
 $syncScriptText = Read-Text (Join-Path $root "scripts\git_sync.ps1")
 $syncBridgeText = Read-Text (Join-Path $root "scripts\sync_bridge.ps1")
 $syncPolicyPath = Join-Path $root "references\profile_sync_policy.json"
-foreach ($need in @("Assert-PrivateRemote", "privacy scan blocked", "PENDING SYNC", "CONFLICT", "push", "pull", "restore", "rebuild-derived", "public_remote_blocklist")) {
+foreach ($need in @("Assert-PrivateRemote", "PENDING SYNC", "CONFLICT", "push", "pull", "restore", "rebuild-derived", "public_remote_blocklist")) {
     if ($syncScriptText.Contains($need)) { Ok ("git sync supports " + $need) } else { Bad ("git sync missing " + $need) }
 }
 if (Test-Path $syncPolicyPath) {
@@ -1086,7 +1086,7 @@ if (Test-Path $syncPolicyPath) {
 } else { Bad "profile_sync_policy.json missing" }
 if ($syncBridgeText.Contains("RICHARD_DISABLE_GIT_SYNC") -and $syncBridgeText.Contains("before-write") -and $syncBridgeText.Contains("after-write")) { Ok "sync bridge has opt-out and read/write phases" } else { Bad "sync bridge incomplete" }
 $syncTests = Read-Text (Join-Path $root "tests\git_sync.Tests.ps1")
-foreach ($need in @("offline-pending-preserved", "conflict-stops-without-force", "privacy-blocks-commit", "restore-clones", "profile-auto-sync-pushed")) {
+foreach ($need in @("offline-pending-preserved", "conflict-stops-without-force", "privacy-disabled", "restore-clones", "profile-auto-sync-pushed")) {
     if ($syncTests.Contains($need)) { Ok ("sync regression " + $need) } else { Bad ("sync regression missing " + $need) }
 }
 

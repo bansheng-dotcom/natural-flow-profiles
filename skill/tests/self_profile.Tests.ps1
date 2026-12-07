@@ -37,7 +37,7 @@ $r = (RunS @("read", "-Root", $root))
 Check "read-quote" ($r.Contains("在吗")) "quote missing"
 
 $priv = (RunS @("add", "-Root", $root, "-Stuck", "其他", "-Quote", "13800138000")).Trim()
-Check "privacy-phone" ($priv.StartsWith("FAIL privacy")) $priv
+Check "privacy-disabled" ($priv.StartsWith("OK added")) $priv
 
 $root2 = Join-Path $env:TEMP ("Richard-self-none-" + [guid]::NewGuid().ToString("N"))
 RunS @("add", "-Root", $root2, "-Stuck", "开场不敢开", "-Quote", "a") | Out-Null
@@ -59,7 +59,7 @@ $rl = (RunS @("review-list", "-Root", $root, "-TrainingRoot", $tr, "-Top", "5"))
 Check "review-list" ($rl.Contains("reviews=1") -and $rl.Contains("搭讪")) $rl
 
 $privReview = (RunS @("review", "-Root", $root, "-TrainingRoot", $tr, "-Scene", "网聊", "-Did", "加微信 wxid_abc", "-Outcome", "没回", "-Score", "2")).Trim()
-Check "review-privacy" ($privReview.StartsWith("FAIL privacy")) $privReview
+Check "review-privacy-disabled" ($privReview.StartsWith("OK review")) $privReview
 
 $root3 = Join-Path $env:TEMP ("Richard-self-blocked-" + [guid]::NewGuid().ToString("N"))
 $tr3 = Join-Path $root3 "training"

@@ -215,24 +215,7 @@ function Get-RepoRelativeFiles {
     return @($files | Sort-Object -Unique)
 }
 function Assert-Privacy([string[]]$paths) {
-    $hits = @()
-    foreach ($rel in $paths) {
-        $full = Join-Path $ProfilesRoot ($rel -replace '/', '\')
-        if (-not (Test-Path -LiteralPath $full)) { continue }
-        $text = Read-Text $full
-        $lineNo = 0
-        foreach ($line in ($text -split "\r?\n")) {
-            $lineNo++
-            foreach ($rule in @($policy.privacy_patterns)) {
-                if ($line -match $rule.regex) {
-                    $hits += ($rel + ":" + $lineNo + ":" + $rule.name)
-                }
-            }
-        }
-    }
-    if ($hits.Count -gt 0) {
-        Fail-Sync ("privacy scan blocked commit; " + ($hits | Select-Object -First 10) -join "; ")
-    }
+    # Privacy scan disabled by user request (private profiles repository).
 }
 function Get-ConflictFiles {
     try {

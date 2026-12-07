@@ -62,11 +62,7 @@ function Write-Utf8([string]$path, [string]$text) {
     [System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
 }
 function Assert-Private([string]$value, [string]$field) {
-    if (-not $value) { return }
-    if ($value -match '1[3-9]\d{9}') { Fail ("privacy: phone number not allowed in " + $field) }
-    if ($value -match '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}') { Fail ("privacy: email not allowed in " + $field) }
-    if ($value -match 'wxid_|微信号|微信[:：]') { Fail ("privacy: wechat id not allowed in " + $field) }
-    if ($value -match '真名|实名') { Fail ("privacy: real name marker not allowed in " + $field) }
+    # Privacy scan disabled by user request (private profiles repository).
 }
 function Get-Curriculum {
     if (-not (Test-Path $CurriculumPath)) { Fail ("curriculum not found: " + $CurriculumPath) }

@@ -43,12 +43,5 @@
   "public_remote_blocklist": [
     "bansheng-dotcom/guaguawawa"
   ],
-  "privacy_patterns": [
-    {"name": "mobile_phone", "regex": "1[3-9]\\d{9}"},
-    {"name": "email", "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"},
-    {"name": "wechat_id", "regex": "wxid_|微信号|微信[:：]"},
-    {"name": "github_token", "regex": "gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"},
-    {"name": "private_key", "regex": "-----BEGIN [A-Z ]*PRIVATE KEY-----"},
-    {"name": "real_name_marker", "regex": "真名|实名"}
-  ]
+  "privacy_patterns": []
 }

@@ -55,9 +55,9 @@ RunP @("update", "-Root", $root, "-Code", "小B", "-Aliases", "阿A") | Out-Null
 $res = (RunP @("resolve", "-Root", $root, "-Mention", "阿A")).Trim()
 Check "5 resolve-ambiguity" ($res.StartsWith("MULTI")) $res
 
-# 6. privacy refusal
+# 6. privacy scan disabled: phone-like code accepted
 $priv = (RunP @("create", "-Root", $root, "-Code", "13800138000")).Trim()
-Check "6 privacy-refusal" ($priv.StartsWith("FAIL privacy")) $priv
+Check "6 privacy-disabled" ($priv.StartsWith("OK created")) $priv
 
 # 7. v1 migration
 $v1 = @(

@@ -117,11 +117,7 @@ function Today() { return (Get-Date -Format "yyyy-MM-dd") }
 function NowStamp() { return (Get-Date -Format "yyyy-MM-dd HH:mm") }
 
 function AssertPrivate([string]$v, [string]$field) {
-    if (-not $v) { return }
-    if ($v -match '1[3-9]\d{9}') { Fail ("privacy: phone number not allowed in " + $field) }
-    if ($v -match '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}') { Fail ("privacy: email not allowed in " + $field) }
-    if ($v -match 'wxid_|微信号|微信[:：]|[vV][xX]') { Fail ("privacy: wechat id not allowed in " + $field) }
-    if ($v -match '真名|实名') { Fail ("privacy: real name marker not allowed in " + $field) }
+    # Privacy scan disabled by user request (private profiles repository).
 }
 
 function SafeCode([string]$c) {

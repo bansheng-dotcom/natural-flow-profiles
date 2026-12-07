@@ -206,7 +206,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\Richard.ps1
 - `FAIL target exists`：档案已存在；确认是否要覆盖，覆盖加 `-Force`，或者改用 `update`。
 - `FAIL target not found`：先 `list` 确认代号，或先 `create`。
 - `FAIL invalid stage`：只用 10 个枚举阶段，不自创。
-- `FAIL privacy: ...`：真名/手机号/微信号/邮箱不允许入库，改用代号。
 - 环境不允许写用户目录：明确告诉用户「当前环境不能写 `%USERPROFILE%\.natural-flow\targets\`」，不要假装已保存；可征得同意后用 `-Root` 指到工作区路径。
 
 ## 安全
