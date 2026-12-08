@@ -1,9 +1,9 @@
 {
   "schema": "version-manifest-v1",
   "name": "Richard",
-  "version": "3.1.2",
-  "generated": "2026-12-07",
-  "baseline": "3.1.1",
+  "version": "3.3.0",
+  "generated": "2026-12-08",
+  "baseline": "3.1.2",
   "changes": [
     "U65 add 12-week / 43-main-chapter beginner curriculum with complete original-text weekly packets including all sections",
     "U66 add learning.ps1 plan/status/read with todo-reading-read-mastered progress and summary requirement",
@@ -60,7 +60,8 @@
     "U117 full brand rename to Richard across 696 files (33582 occurrences), rename root, scripts, modules and chapter files, update env vars, reseal eval hashes and sync installed copy; 48-week audit and all tests pass",
     "U118 Richard-only restructure: rewrite persona, remove legacy game module, rebrand old-source mentions, rewrite cross docs, regenerate recall index; 18 modules, 48-week audit 0 bad, 16/16 tests, validate 0 warnings",
     "U119 restore full 70KB persona from archive with source-name and identity cleanup only; keep all biography, expression DNA, metaphors and theory intact; zero old names, 16/16 tests, validate 0 warnings",
-    "U120 restore content mistakenly removed: b game module and 5 routes, decision-tree playbook/ASD sections, multi-mentor comparison docs; source-name-only cleanup; 19 modules, 0 old names, validate 0 warnings, 16/16 tests"
+    "U120 restore content mistakenly removed: b game module and 5 routes, decision-tree playbook/ASD sections, multi-mentor comparison docs; source-name-only cleanup; 19 modules, 0 old names, validate 0 warnings, 16/16 tests",
+    "U121 bump manifest to 3.3.0 and align the default output contract with plan A: practical standard mode requires judgement -> evidence -> action -> observation/boundary -> unknowns, minimum 1000 Chinese characters with no upper limit; brief mode only when the user asks for it"
   ],
   "key_files": [
     "SKILL.md",
