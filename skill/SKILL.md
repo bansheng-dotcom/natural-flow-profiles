@@ -147,7 +147,7 @@ description: |
 | 场景模块 | `modules/j_chat_analysis.md`、`k_display_date_sop.md`、`q_target_profile.md` |
 | 辅助模块 | `modules/b_Richard_game.md`、`c_girl_types.md`、`d_error_ledger.md`、`e_axioms.md`、`f_golden_quotes.md`、`g_analysis_framework.md`、`h_signal_system.md`、`i_crisis_handbook.md`、`l_safety_boundaries.md`、`m_expression_style.md` |
 | 职场线 | `modules/workplace_hierarchy.md` |
-| 教材 | `references/book/`（70 章）、`references/cards/`（48 卡）、`cases.json`、`materials/` |
+| 教材 | `references/book/`（70 章，139 个章节文件）、`references/cards/`（48 卡）、`references/cases/`（9 份案例）、`materials/` |
 | 路由 | `index/module_catalog.json`、`skill.yaml`、`references/book/TOPICS.json` |
 | 决策树 | `decision_trees/approach_flow.md`、`date_flow.md`、`triage.md` |
 | 协议 | `protocols/`（含 `user-guide.md` 使用指南、`training.md` 训练与复盘、`mindset.md` 心法） |
